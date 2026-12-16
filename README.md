@@ -1,21 +1,25 @@
 # ToolTik
 
+[![CI](https://github.com/SaddexRnx/tooltik/actions/workflows/ci.yml/badge.svg)](https://github.com/SaddexRnx/tooltik/actions/workflows/ci.yml)
+
 Prepare a video so TikTok keeps more of its detail, entirely in your browser. Drop a file, get back an upload-optimized version. Nothing is uploaded, there is no server, no account, and no analytics.
 
 One thing to be upfront about: this is not guaranteed. TikTok changes its systems often and always applies its own compression on top. ToolTik improves the input you give it, it does not turn off TikTok's compression. Results vary from video to video.
 
-## About
+## Why I made it
 
-I made this after noticing how much detail TikTok was stripping out of my uploads. I can't control what happens after upload, but I can control what goes in, so that's what ToolTik does. I'm Saddek, a developer in Algeria. More of my work is at [saddexrnx.github.io](https://saddexrnx.github.io) and I'm on [Telegram](https://t.me/Saddex_x).
+I noticed how much detail TikTok was stripping out of my uploads. I can't control what happens after upload, but I can control what goes in.
 
 ## How it works
 
 ToolTik rewrites the MP4 container without touching the actual video and audio bytes. It offers four preparation methods:
 
-- **Ghost frames**
-- **Hygiene remux**
-- **Timescale divide**
-- **Edit list signal**
+| Method | What it changes in the file |
+| --- | --- |
+| **Ghost frames** | Declares a much higher number of frames. The extra entries point at one tiny empty frame, so the real picture data stays as it was |
+| **Timescale divide** | Declares a lower frame rate (60 fps as 30, 120 fps as 30) while keeping every frame |
+| **Edit list signal** | Adds an edit list with a speed marker and a tag |
+| **Hygiene remux** | Puts the index first, cleans up names, and removes timestamps and identifying details. It makes no claim about quality |
 
 Each method is checked for eligibility against your specific file (codec, frame rate, existing edit list), and ones that do not apply are skipped with a reason instead of failing.
 
@@ -121,4 +125,4 @@ No video leaves the device. The e2e suite instruments the page and sees zero out
 
 ## License
 
-MIT © Saddek Renane
+MIT. Built by [Saddek Renane](https://github.com/SaddexRnx), a developer in Algeria. Questions: [Telegram](https://t.me/Saddex_x).
