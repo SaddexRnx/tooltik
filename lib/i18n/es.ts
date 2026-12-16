@@ -7,10 +7,10 @@ import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
   // header / chrome
-  "meta.title": "ToolT | Subidas a TikTok de mayor calidad, 100% en tu navegador",
+  "meta.title": "ToolTik | Subidas a TikTok de mayor calidad, 100% en tu navegador",
   "meta.description":
     "Prepara tu video para TikTok con mejor calidad, totalmente en tu navegador. Sin subidas, sin servidores, sin rastreo.",
-  "brand.name": "ToolT",
+  "brand.name": "ToolTik",
   "nav.theme": "Tema",
   "nav.theme.light": "Claro",
   "nav.theme.dark": "Oscuro",
@@ -263,7 +263,7 @@ export const es: Dictionary = {
     "Privacidad: los videos se procesan completamente en tu navegador. No hay servidores, subidas, análisis ni cookies.",
   "footer.disclaimer": "Sin afiliación con TikTok o ByteDance. Úsalo bajo tu propio riesgo.",
   "footer.noCopyright":
-    "ToolT no modifica huellas digitales, hashes perceptuales ni nada relacionado con la detección de derechos de autor.",
+    "ToolTik no modifica huellas digitales, hashes perceptuales ni nada relacionado con la detección de derechos de autor.",
 
   // states
   "status.reading": "Leyendo tu video…",

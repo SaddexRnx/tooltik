@@ -7,10 +7,10 @@ import type { Dictionary } from "./en";
 
 export const ja: Dictionary = {
   // header / chrome
-  "meta.title": "ToolT | より高画質な TikTok アップロード、100% ブラウザ内で",
+  "meta.title": "ToolTik | より高画質な TikTok アップロード、100% ブラウザ内で",
   "meta.description":
     "ブラウザだけで TikTok 用に動画を準備。アップロードなし、サーバーなし、トラッキングなし。",
-  "brand.name": "ToolT",
+  "brand.name": "ToolTik",
   "nav.theme": "テーマ",
   "nav.theme.light": "ライト",
   "nav.theme.dark": "ダーク",
@@ -263,7 +263,7 @@ export const ja: Dictionary = {
     "プライバシー：動画は完全にブラウザ内で処理されます。サーバー、アップロード、解析、Cookie はありません。",
   "footer.disclaimer": "TikTok や ByteDance とは無関係です。自己責任でご利用ください。",
   "footer.noCopyright":
-    "ToolT はフィンガープリント、知覚ハッシュ、著作権検出に関わる一切を変更しません。",
+    "ToolTik はフィンガープリント、知覚ハッシュ、著作権検出に関わる一切を変更しません。",
 
   // states
   "status.reading": "動画を読み込んでいます…",
