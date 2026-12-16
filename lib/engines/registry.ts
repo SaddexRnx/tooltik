@@ -1,6 +1,6 @@
-﻿/**
+/**
  * Patch engine registry (spec: one interface per method, each starting
- * from the ORIGINAL input â€” never chaining A -> B -> C).
+ * from the ORIGINAL input — never chaining A -> B -> C).
  *
  * Every engine here is container-only: re-encoding engines are banned by
  * product rule (evidence: data/method-evidence.json, reencode-variant).
