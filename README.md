@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/SaddexRnx/tooltik/actions/workflows/ci.yml/badge.svg)](https://github.com/SaddexRnx/tooltik/actions/workflows/ci.yml)
 
+**[Use it at tooltik.sdxrnx.xyz](https://tooltik.sdxrnx.xyz)**
+
 Prepare a video so TikTok keeps more of its detail, entirely in your browser. Drop a file, get back an upload-optimized version. Nothing is uploaded, there is no server, no account, and no analytics.
 
 One thing to be upfront about: this is not guaranteed. TikTok changes its systems often and always applies its own compression on top. ToolTik improves the input you give it, it does not turn off TikTok's compression. Results vary from video to video.
