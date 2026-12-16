@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 /**
- * ToolT mascot: the peeking cat (ears + eyes + nose only, no head outline).
+ * ToolTik mascot: the peeking cat (ears + eyes + nose only, no head outline).
  * Drawn as a single-color SVG so it adapts to any theme via `currentColor`
  * with no background, exactly like the original mark.
  */

@@ -1,5 +1,5 @@
 /**
- * Real benchmark harness for the ToolT pipeline.
+ * Real benchmark harness for the ToolTik pipeline.
  *
  * Every number printed here is measured on the machine that runs this
  * script (warmup + timed iterations, in-memory Blobs, no disk I/O inside
@@ -193,7 +193,7 @@ async function benchFixture(path: string): Promise<Row[]> {
 async function main(): Promise<void> {
   const dir = join(process.cwd(), "tests", "fixtures");
   const cpu = cpus();
-  console.log("ToolT benchmarks (all numbers measured locally, in-memory)");
+  console.log("ToolTik benchmarks (all numbers measured locally, in-memory)");
   console.log(
     `env: node ${process.version} · ${platform()} ${release()} · ` +
       `${cpu[0]?.model.trim() ?? "unknown cpu"} x${cpu.length} · ` +
