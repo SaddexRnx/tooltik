@@ -9,10 +9,10 @@
 
 export const en = {
   // header / chrome
-  "meta.title": "ToolT | Higher-quality TikTok uploads, 100% in your browser",
+  "meta.title": "ToolTik | Higher-quality TikTok uploads, 100% in your browser",
   "meta.description":
     "Prepare your video for TikTok with better quality, entirely in your browser. No uploads, no servers, no tracking.",
-  "brand.name": "ToolT",
+  "brand.name": "ToolTik",
   "nav.theme": "Theme",
   "nav.theme.light": "Light",
   "nav.theme.dark": "Dark",
@@ -266,7 +266,7 @@ export const en = {
     "Privacy: videos are processed entirely in your browser. There are no servers, no uploads, no analytics, and no cookies.",
   "footer.disclaimer": "Not affiliated with TikTok or ByteDance. Use at your own risk.",
   "footer.noCopyright":
-    "ToolT does not modify fingerprints, perceptual hashes, or anything related to copyright detection.",
+    "ToolTik does not modify fingerprints, perceptual hashes, or anything related to copyright detection.",
 
   // states
   "status.reading": "Reading your video…",

@@ -7,10 +7,10 @@ import type { Dictionary } from "./en";
 
 export const zh: Dictionary = {
   // header / chrome
-  "meta.title": "ToolT | 更高质量的 TikTok 上传，100% 在你的浏览器中",
+  "meta.title": "ToolTik | 更高质量的 TikTok 上传，100% 在你的浏览器中",
   "meta.description":
     "在你的浏览器中为 TikTok 准备更高质量的视频。不上传、无服务器、无追踪。",
-  "brand.name": "ToolT",
+  "brand.name": "ToolTik",
   "nav.theme": "主题",
   "nav.theme.light": "浅色",
   "nav.theme.dark": "深色",
@@ -263,7 +263,7 @@ export const zh: Dictionary = {
     "隐私：视频完全在你的浏览器内处理。没有服务器、上传、分析或 Cookie。",
   "footer.disclaimer": "与 TikTok 或字节跳动无关联。请自行承担使用风险。",
   "footer.noCopyright":
-    "ToolT 不会修改指纹、感知哈希或任何与版权检测相关的内容。",
+    "ToolTik 不会修改指纹、感知哈希或任何与版权检测相关的内容。",
 
   // states
   "status.reading": "正在读取你的视频…",

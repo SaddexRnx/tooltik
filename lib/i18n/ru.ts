@@ -7,10 +7,10 @@ import type { Dictionary } from "./en";
 
 export const ru: Dictionary = {
   // header / chrome
-  "meta.title": "ToolT | Загрузки в TikTok в более высоком качестве, 100% в вашем браузере",
+  "meta.title": "ToolTik | Загрузки в TikTok в более высоком качестве, 100% в вашем браузере",
   "meta.description":
     "Подготовьте видео для TikTok в лучшем качестве, полностью в браузере. Без загрузок, без серверов, без слежки.",
-  "brand.name": "ToolT",
+  "brand.name": "ToolTik",
   "nav.theme": "Тема",
   "nav.theme.light": "Светлая",
   "nav.theme.dark": "Тёмная",
@@ -263,7 +263,7 @@ export const ru: Dictionary = {
     "Приватность: видео обрабатываются полностью в вашем браузере. Нет серверов, загрузок, аналитики и cookie.",
   "footer.disclaimer": "Не аффилировано с TikTok или ByteDance. Используйте на свой риск.",
   "footer.noCopyright":
-    "ToolT не изменяет отпечатки, перцептивные хэши и что-либо, связанное с определением авторских прав.",
+    "ToolTik не изменяет отпечатки, перцептивные хэши и что-либо, связанное с определением авторских прав.",
 
   // states
   "status.reading": "Читаем ваше видео…",

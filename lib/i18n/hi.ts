@@ -7,10 +7,10 @@ import type { Dictionary } from "./en";
 
 export const hi: Dictionary = {
   // header / chrome
-  "meta.title": "ToolT | बेहतर क्वालिटी वाले TikTok अपलोड, 100% आपके ब्राउज़र में",
+  "meta.title": "ToolTik | बेहतर क्वालिटी वाले TikTok अपलोड, 100% आपके ब्राउज़र में",
   "meta.description":
     "अपने वीडियो को बेहतर क्वालिटी के साथ TikTok के लिए तैयार करें, पूरी तरह आपके ब्राउज़र में। कोई अपलोड नहीं, कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।",
-  "brand.name": "ToolT",
+  "brand.name": "ToolTik",
   "nav.theme": "थीम",
   "nav.theme.light": "लाइट",
   "nav.theme.dark": "डार्क",
@@ -263,7 +263,7 @@ export const hi: Dictionary = {
     "प्राइवेसी: वीडियो पूरी तरह आपके ब्राउज़र में प्रोसेस होते हैं। कोई सर्वर, अपलोड, एनालिटिक्स या कुकीज़ नहीं।",
   "footer.disclaimer": "TikTok या ByteDance से कोई संबंध नहीं। अपने जोखिम पर उपयोग करें।",
   "footer.noCopyright":
-    "ToolT फ़िंगरप्रिंट, परसेप्चुअल हैश या कॉपीराइट डिटेक्शन से जुड़ी किसी चीज़ को नहीं बदलता।",
+    "ToolTik फ़िंगरप्रिंट, परसेप्चुअल हैश या कॉपीराइट डिटेक्शन से जुड़ी किसी चीज़ को नहीं बदलता।",
 
   // states
   "status.reading": "आपका वीडियो पढ़ा जा रहा है…",
