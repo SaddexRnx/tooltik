@@ -1,5 +1,5 @@
 /**
- * Structural test harness for the ToolT patching pipeline.
+ * Structural test harness for the ToolTik patching pipeline.
  *
  * Runs the real (browser-targeted) library in Node against fixture files:
  *   1. inspectMedia()   → display metadata must be sane
