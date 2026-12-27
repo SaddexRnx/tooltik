@@ -1,24 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
+import { Familjen_Grotesk, Geist, Geist_Mono, Readex_Pro } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers";
 import { en } from "@/lib/i18n/en";
 
+const familjen = Familjen_Grotesk({
+  variable: "--font-familjen",
+  subsets: ["latin", "latin-ext"],
+});
+
+// Russian: Familjen Grotesk has no Cyrillic, so those letters come from Geist.
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["cyrillic"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false, // developer details only
 });
 
-// Arabic UI text uses Noto Sans Arabic; the variable is picked up by the
-// html[dir="rtl"] rule in globals.css so Latin text keeps Geist.
-const notoSansArabic = Noto_Sans_Arabic({
-  subsets: ["arabic"],
-  variable: "--font-noto-arabic",
+// Picked up by the html[dir="rtl"] rule in globals.css.
+const readex = Readex_Pro({
+  subsets: ["arabic", "latin"],
+  variable: "--font-readex",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -27,10 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  themeColor: "#ffc928",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -39,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${notoSansArabic.variable} h-full antialiased`}
+      className={`${familjen.variable} ${geistSans.variable} ${geistMono.variable} ${readex.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <AppProviders>{children}</AppProviders>

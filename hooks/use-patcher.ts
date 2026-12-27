@@ -43,7 +43,15 @@ import {
   webCodecsAvailable,
 } from "@/lib/validate/decode";
 import { type GateId, type ValidationReport, runValidation } from "@/lib/validate/gates";
-import { type ConvertNeed, conversionNeed, convertForUpload, isMatroska } from "@/lib/convert/convert";
+import {
+  type ConvertNeed,
+  type SourceFacts,
+  conversionNeed,
+  convertForUpload,
+  describeMatroska,
+  isMatroska,
+} from "@/lib/convert/convert";
+import { isDevMode } from "@/lib/dev-mode";
 import type { ComparisonRowReport } from "@/lib/reports/build-report";
 
 export type PatcherPhase =
@@ -185,6 +193,9 @@ export function usePatcher() {
   const [convertNeed, setConvertNeed] = React.useState<ConvertNeed | null>(null);
   const [convertFraction, setConvertFraction] = React.useState(0);
   const [converted, setConverted] = React.useState(false);
+  // Facts of the file the user picked, and which streams a conversion re-encoded.
+  const [source, setSource] = React.useState<SourceFacts | null>(null);
+  const [reencoded, setReencoded] = React.useState({ video: false, audio: false });
   const convertAbortRef = React.useRef<AbortController | null>(null);
 
   const contextRef = React.useRef<MediaContext | null>(null);
@@ -236,6 +247,7 @@ export function usePatcher() {
     convertAbortRef.current?.abort();
     setConvertNeed(null);
     setConverted(false);
+    setSource(null);
     setProgress({ stage: "validate", percent: 0 });
   }, [revokeResult]);
 
@@ -262,8 +274,11 @@ export function usePatcher() {
       setNormalizedFromFragmented(false);
       setConvertNeed(null);
       setConverted(from === "converted");
+      if (from !== "converted") setReencoded({ video: false, audio: false });
+      if (from === "pick") setSource(null);
       try {
         if (await isMatroska(next)) {
+          setSource(await describeMatroska(next));
           setConvertNeed({
             found: /\.webm$/i.test(next.name) ? "WebM" : "MKV",
             optional: false,
@@ -281,9 +296,21 @@ export function usePatcher() {
         // Streamed recordings keep their samples in fragments: rebuild one
         // progressive file first so inspection/patching see regular tables.
         const wasFragmented = await isFragmentedFile(next);
-        const source = wasFragmented ? await remuxFragmented(next) : next;
+        const progressive = wasFragmented ? await remuxFragmented(next) : next;
         setNormalizedFromFragmented(wasFragmented);
-        const { info: mediaInfo, context } = await inspectMedia(source);
+        const { info: mediaInfo, context } = await inspectMedia(progressive);
+        const quality = buildQualityReport(context, mediaInfo);
+        if (from === "pick") {
+          setSource({
+            video: mediaInfo.video.codecLabel,
+            audio: mediaInfo.audio ? mediaInfo.audio.codecLabel : null,
+            width: mediaInfo.video.width,
+            height: mediaInfo.video.height,
+            durationSec: mediaInfo.durationSec,
+            indexAtFront: wasFragmented || mediaInfo.fastStart,
+            hasTags: quality.findings.some((f) => f.id === "metadata"),
+          });
+        }
         const need = from === "pick" ? conversionNeed(mediaInfo) : null;
         if (need) {
           setConvertNeed(need);
@@ -293,13 +320,15 @@ export function usePatcher() {
         contextRef.current = context;
         infoRef.current = mediaInfo;
         setInfo(mediaInfo);
-        setReport(buildQualityReport(context, mediaInfo));
-        setEligibility(computeEligibility(source, mediaInfo));
+        setReport(quality);
+        setEligibility(computeEligibility(progressive, mediaInfo));
         // Forensic baseline (spec): independent-parser cross-check of the
         // INPUT plus a real decode run for decoded-FPS/error evidence.
         const [structureReport, decodeBaseline] = await Promise.all([
-          validateStructure(source).catch(() => null),
-          decodeRun(source, context).catch(
+          validateStructure(progressive).catch(() => null),
+          // Only the developer panel shows this; the download gates decode
+          // both files themselves.
+          !isDevMode() ? null : decodeRun(progressive, context).catch(
             (err): DecodeRunResult => ({
               available: false,
               mode: "full",
@@ -346,6 +375,7 @@ export function usePatcher() {
     try {
       const output = await convertForUpload(source, {
         onProgress: setConvertFraction,
+        onPlan: setReencoded,
         signal: abort.signal,
       });
       if (abort.signal.aborted) return;
@@ -588,6 +618,8 @@ export function usePatcher() {
     convertNeed,
     convertFraction,
     converted,
+    source,
+    reencoded,
     convert,
     cancelConvert,
     skipConvert,

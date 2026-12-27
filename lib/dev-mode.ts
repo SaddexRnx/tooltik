@@ -27,7 +27,8 @@ function notify(): void {
   for (const listener of listeners) listener();
 }
 
-function clientSnapshot(): boolean {
+/** Current value, for code outside React components. */
+export function isDevMode(): boolean {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === "1";
   } catch {
@@ -49,5 +50,5 @@ export function setDevMode(next: boolean): void {
 }
 
 export function useDevMode(): boolean {
-  return React.useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  return React.useSyncExternalStore(subscribe, isDevMode, serverSnapshot);
 }

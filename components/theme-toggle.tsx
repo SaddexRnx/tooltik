@@ -1,16 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Sparkles, Check } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 const emptySubscribe = () => () => {};
@@ -19,20 +10,10 @@ const getServerNotMounted = () => false;
 
 type ThemeChoice = "light" | "dark" | "tint";
 
-const CHOICES: {
-  value: ThemeChoice;
-  storage: string;
-  icon: React.ComponentType<{ className?: string }>;
-  labelKey: TranslationKey;
-}[] = [
-  { value: "light", storage: "light", icon: Sun, labelKey: "nav.theme.light" },
-  { value: "dark", storage: "dark", icon: Moon, labelKey: "nav.theme.dark" },
-  {
-    value: "tint",
-    storage: "tint",
-    icon: Sparkles,
-    labelKey: "nav.theme.tint",
-  },
+const CHOICES: { value: ThemeChoice; color: string; labelKey: TranslationKey }[] = [
+  { value: "light", color: "#ffc928", labelKey: "nav.theme.light" },
+  { value: "dark", color: "#33271a", labelKey: "nav.theme.dark" },
+  { value: "tint", color: "#0e4a46", labelKey: "nav.theme.tint" },
 ];
 
 export function ThemeToggle() {
@@ -49,7 +30,7 @@ export function ThemeToggle() {
   // The "tint" option maps to the .dark-tint palette: next-themes handles
   // "light"/"dark", and a small class toggle applies/removes the tint on top.
   // Stored preference is read through useSyncExternalStore (no setState-in-effect).
-  const storageTheme = (resolvedTheme ?? "dark") as "light" | "dark";
+  const storageTheme = (resolvedTheme ?? "light") as "light" | "dark";
 
   function readTint(): boolean {
     try {
@@ -86,8 +67,6 @@ export function ThemeToggle() {
   }, []);
 
   const current: ThemeChoice = tinted && storageTheme === "dark" ? "tint" : storageTheme;
-  const active = CHOICES.find((c) => c.value === current) ?? CHOICES[1];
-  const ActiveIcon = active.icon;
 
   function choose(next: ThemeChoice) {
     if (next === "tint") {
@@ -99,46 +78,21 @@ export function ThemeToggle() {
     setTheme(next);
   }
 
-  const label = `${t("nav.theme")}: ${t(active.labelKey)}`;
-
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={label}
-          title={label}
-          className="text-muted-foreground hover:text-foreground"
+    <div role="group" aria-label={t("nav.theme")} className="flex">
+      {CHOICES.map(({ value, color, labelKey }) => (
+        <button
+          key={value}
+          type="button"
+          className="pk-swatch"
+          aria-label={t(labelKey)}
+          title={t(labelKey)}
+          aria-pressed={mounted && current === value}
+          onClick={() => choose(value)}
         >
-          {/* Render a stable icon until mounted to avoid a hydration mismatch. */}
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={mounted ? active.value : "moon"}
-              initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="flex"
-            >
-              {mounted ? <ActiveIcon className="size-4" /> : <Moon className="size-4" />}
-            </motion.span>
-          </AnimatePresence>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-40">
-        {CHOICES.map(({ value, icon: Icon, labelKey }) => (
-          <DropdownMenuItem
-            key={value}
-            onClick={() => choose(value)}
-            className="gap-2"
-          >
-            <Icon className="size-4 text-muted-foreground" />
-            <span className="flex-1">{t(labelKey)}</span>
-            {current === value && <Check className="size-4" />}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <span style={{ background: color }} />
+        </button>
+      ))}
+    </div>
   );
 }

@@ -35,6 +35,50 @@ export async function isMatroska(file: File): Promise<boolean> {
   return b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3;
 }
 
+/** What the original looked like, for the "needs converting" and "what changed" views. */
+export interface SourceFacts {
+  video: string;
+  audio: string | null;
+  width: number;
+  height: number;
+  durationSec: number;
+  /** Null when the container has no such thing (WebM/MKV). */
+  indexAtFront: boolean | null;
+  hasTags: boolean;
+}
+
+const CODEC_NAMES: Record<string, string> = {
+  avc: "H.264", hevc: "H.265", vp8: "VP8", vp9: "VP9", av1: "AV1",
+  aac: "AAC", opus: "Opus", vorbis: "Vorbis", mp3: "MP3", flac: "FLAC",
+};
+
+/** Reads the facts of a WebM/MKV file, which the MP4 inspector can't open. */
+export async function describeMatroska(file: File): Promise<SourceFacts | null> {
+  const mb = await import("mediabunny");
+  const input = new mb.Input({ formats: mb.ALL_FORMATS, source: new mb.BlobSource(file) });
+  try {
+    const video = await input.getPrimaryVideoTrack();
+    if (!video) return null;
+    const audio = await input.getPrimaryAudioTrack();
+    const videoCodec = await video.getCodec();
+    const audioCodec = audio ? await audio.getCodec() : null;
+    const name = (codec: string | null) => (codec ? (CODEC_NAMES[codec] ?? codec.toUpperCase()) : "?");
+    return {
+      video: name(videoCodec),
+      audio: audio ? name(audioCodec) : null,
+      width: await video.getDisplayWidth(),
+      height: await video.getDisplayHeight(),
+      durationSec: await input.computeDuration(),
+      indexAtFront: null,
+      hasTags: false,
+    };
+  } catch {
+    return null;
+  } finally {
+    input.dispose();
+  }
+}
+
 const STANDARD_FPS = [23.976, 24, 25, 29.97, 30, 50, 59.94, 60];
 
 /** Snaps to a standard constant rate; never above 60. */
@@ -73,7 +117,12 @@ async function decodeXheAac(file: File): Promise<Uint8Array> {
 
 export async function convertForUpload(
   file: File,
-  opts: { onProgress?: (fraction: number) => void; signal?: AbortSignal } = {},
+  opts: {
+    onProgress?: (fraction: number) => void;
+    /** Tells which streams are re-encoded; the others are copied. */
+    onPlan?: (plan: { video: boolean; audio: boolean }) => void;
+    signal?: AbortSignal;
+  } = {},
 ): Promise<File> {
   const mb = await import("mediabunny");
   const { signal, onProgress } = opts;
@@ -106,6 +155,7 @@ export async function convertForUpload(
     const audioCodec = audio ? ((await audio.getCodecParameterString()) ?? "") : "";
     const xhe = audioCodec === "mp4a.40.42";
     const copyAudio = audioCodec === "mp4a.40.2";
+    opts.onPlan?.({ video: !copyVideo, audio: audio !== null && !copyAudio });
 
     // Roughly 12 Mbps for 1080p30 and 18 Mbps for 1080p60: enough detail for
     // TikTok to work from without an oversized upload.
