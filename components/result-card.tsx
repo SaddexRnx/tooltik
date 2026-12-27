@@ -150,12 +150,6 @@ export function ResultCard({
       className="mx-auto max-w-2xl"
     >
       <Card className="relative overflow-hidden border-border/70 bg-card/80 shadow-sm backdrop-blur">
-        {/* Subtle spotlight behind the success icon */}
-        <div
-          aria-hidden
-          className="glow-hero pointer-events-none absolute -top-24 left-1/2 h-44 w-80 -translate-x-1/2"
-        />
-
         <CardHeader className="relative pb-4">
           <motion.div variants={item} className="flex items-center gap-3">
             <motion.span

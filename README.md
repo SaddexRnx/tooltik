@@ -79,7 +79,8 @@ The 864-check structural suite runs the real browser-targeted library in Node ag
 
 ```
 app/                    Next.js App Router (static, client-rendered)
-components/             dropzone, cards, comparison table, toggles
+components/peek/        the cat, the main screen, "what changed"
+components/             developer cards, comparison table, toggles
 hooks/use-patcher.ts    orchestration and progress
 lib/
   i18n/                 en.ts is the source of truth, 8 typed dictionaries
@@ -104,7 +105,7 @@ Design decisions worth knowing:
 
 Nine languages: English, Spanish, Portuguese, French, Arabic (full RTL), Hindi, Chinese, Russian, and Japanese. `en.ts` is the source of truth and the build fails if a dictionary is missing a key or has an extra one.
 
-Three themes: warm cream light, slate-teal dark, and a plum and gold tinted dark. Animations respect `prefers-reduced-motion`. There is also a developer details mode, hidden by default and toggled from the header, that reveals gate timings, hashes, and parser cross-checks.
+Three themes: yellow, dark, and a teal tinted dark. Animations respect `prefers-reduced-motion`. There is also a developer details mode, hidden by default and toggled from the header, that reveals gate timings, hashes, and parser cross-checks.
 
 ## Limits
 

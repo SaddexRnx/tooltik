@@ -24,7 +24,7 @@ export function DevModeToggle() {
           size="icon"
           aria-label={t("nav.devMode")}
           title={t("nav.devMode")}
-          className="text-muted-foreground hover:text-foreground"
+          className="h-11 w-9 text-foreground"
         >
           <Code2 className="size-4" />
         </Button>
