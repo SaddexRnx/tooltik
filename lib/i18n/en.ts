@@ -13,10 +13,6 @@ export const en = {
   "meta.description":
     "Convert, clean and check your video for TikTok, entirely in your browser. No uploads, no servers, no tracking.",
   "brand.name": "ToolTik",
-  "nav.theme": "Theme",
-  "nav.theme.light": "Light",
-  "nav.theme.dark": "Dark",
-  "nav.theme.tint": "Dark tinted",
   "nav.language": "Switch language",
   "nav.devMode": "Developer details",
   "nav.devMode.show": "Show developer details",

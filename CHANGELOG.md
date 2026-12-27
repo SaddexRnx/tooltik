@@ -9,7 +9,7 @@ ToolTik was run in a real browser with 13 kinds of video, and every output was c
 - The cat from the logo is now the interface. It looks at your video, chews while it works, and hands the copy back. The card it holds is the first frame of your own video.
 - Fewer steps: normal videos are prepared as soon as they are picked. You are only asked when a video needs converting, or is above 1080p or 60 fps.
 - "What changed" shows the real codecs, tags and index position of that file, before and after.
-- Three new themes, all nine languages, keyboard and reduced-motion support. A video can be dropped anywhere on the page.
+- One green look instead of three themes, all nine languages, keyboard and reduced-motion support. A video can be dropped anywhere on the page.
 - The technical cards, the method chooser and the JSON report are in developer mode.
 
 ### Fixed

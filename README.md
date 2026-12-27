@@ -101,11 +101,11 @@ Design decisions worth knowing:
 - The MP4 core has zero dependencies, and the project keeps it that way.
 - Eligibility is checked before execution, so unsupported methods are skipped rather than failing.
 
-## Languages and themes
+## Languages
 
 Nine languages: English, Spanish, Portuguese, French, Arabic (full RTL), Hindi, Chinese, Russian, and Japanese. `en.ts` is the source of truth and the build fails if a dictionary is missing a key or has an extra one.
 
-Three themes: yellow, dark, and a teal tinted dark. Animations respect `prefers-reduced-motion`. There is also a developer details mode, hidden by default and toggled from the header, that reveals gate timings, hashes, and parser cross-checks.
+Animations respect `prefers-reduced-motion`. There is also a developer details mode, hidden by default and toggled from the header, that reveals gate timings, hashes, and parser cross-checks.
 
 ## Limits
 
