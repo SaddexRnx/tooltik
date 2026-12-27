@@ -11,10 +11,6 @@ export const hi: Dictionary = {
   "meta.description":
     "अपने वीडियो को TikTok के लिए बदलें, साफ़ करें और जाँचें, पूरी तरह आपके ब्राउज़र में। कोई अपलोड नहीं, कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।",
   "brand.name": "ToolTik",
-  "nav.theme": "थीम",
-  "nav.theme.light": "लाइट",
-  "nav.theme.dark": "डार्क",
-  "nav.theme.tint": "रंगीन डार्क",
   "nav.language": "भाषा बदलें",
   "nav.devMode": "डेवलपर विवरण",
   "nav.devMode.show": "डेवलपर विवरण दिखाएँ",

@@ -11,10 +11,6 @@ export const ar: Dictionary = {
   "meta.description":
     "حوّل الفيديو ونظّفه وافحصه لتيك توك، بالكامل داخل متصفحك. لا رفع ولا خوادم ولا تتبّع.",
   "brand.name": "ToolTik",
-  "nav.theme": "المظهر",
-  "nav.theme.light": "فاتح",
-  "nav.theme.dark": "داكن",
-  "nav.theme.tint": "داكن مُظلّل",
   "nav.language": "تغيير اللغة",
   "nav.devMode": "تفاصيل المطور",
   "nav.devMode.show": "إظهار تفاصيل المطور",

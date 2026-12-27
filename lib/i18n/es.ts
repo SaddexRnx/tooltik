@@ -11,10 +11,6 @@ export const es: Dictionary = {
   "meta.description":
     "Convierte, limpia y revisa tu video para TikTok, totalmente en tu navegador. Sin subidas, sin servidores, sin rastreo.",
   "brand.name": "ToolTik",
-  "nav.theme": "Tema",
-  "nav.theme.light": "Claro",
-  "nav.theme.dark": "Oscuro",
-  "nav.theme.tint": "Oscuro tintado",
   "nav.language": "Cambiar idioma",
   "nav.devMode": "Detalles para desarrolladores",
   "nav.devMode.show": "Mostrar detalles para desarrolladores",

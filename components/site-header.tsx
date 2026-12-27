@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { DevModeToggle } from "@/components/dev-mode-toggle";
 import { Logo } from "@/components/logo";
@@ -16,7 +15,6 @@ export function SiteHeader() {
         <span className="text-xl font-bold max-[350px]:sr-only">{t("brand.name")}</span>
       </Link>
       <LanguageToggle />
-      <ThemeToggle />
       <DevModeToggle />
     </header>
   );
