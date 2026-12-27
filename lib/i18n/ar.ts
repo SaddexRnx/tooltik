@@ -7,9 +7,9 @@ import type { Dictionary } from "./en";
 
 export const ar: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | جودة أعلى لرفع مقاطع تيك توك، 100% داخل متصفحك",
+  "meta.title": "ToolTik | جهّز مقاطعك لتيك توك، 100% داخل متصفحك",
   "meta.description":
-    "جهّز فيديوك لتيك توك بجودة أفضل، بالكامل داخل متصفحك. لا رفع ولا خوادم ولا تتبّع.",
+    "حوّل الفيديو ونظّفه وافحصه لتيك توك، بالكامل داخل متصفحك. لا رفع ولا خوادم ولا تتبّع.",
   "brand.name": "ToolTik",
   "nav.theme": "المظهر",
   "nav.theme.light": "فاتح",
@@ -24,39 +24,16 @@ export const ar: Dictionary = {
   "simple.checksDone": "تم التحقق تلقائيًا قبل التنزيل.",
 
   // honesty banner
-  "honesty.title": "توقعات صادقة",
   "honesty.body":
-    "هذه الطريقة ليست مضمونة بنسبة 100%. يغيّر تيك توك أنظمه باستمرار وقد تتوقف عن العمل في أي وقت.",
-
-  // hero
-  "hero.title.before": "ارفع على تيك توك بجودة",
-  "hero.title.highlight": "أعلى",
-  "hero.title.after": "بسحبة واحدة",
-  "hero.subtitle":
-    "أفلت الفيديو واحصل على رفع يحتفاظ بتفاصيله ونعومته. كل شيء يحدث داخل متصفحك، فلا يسافر ملفك إلى أي مكان.",
-  "hero.badge.local": "خصوصية 100%",
-  "hero.badge.noUpload": "لا يوجد رفع",
-  "hero.badge.noAccount": "مجاني للأبد",
+    "يضغط تيك توك كل فيديو بعد رفعه. يمنحه ToolTik ملفًا نظيفًا ومتوافقًا، لكن لا توجد أداة تضمن شكل النتيجة.",
 
   // dropzone
-  "drop.title": "أسقط الفيديو هنا",
-  "drop.subtitle": "أو",
-  "drop.browse": "اختر ملفًا",
-  "drop.formats": "MP4 أو MOV، ‏H.264 (AVC)، حتى 4 غيغابايت",
+  "drop.formats": "MP4 أو MOV أو WebM أو MKV، حتى 4 غيغابايت",
   "drop.selectAria": "اختر ملف فيديو للتحضير",
-  "drop.dragging": "أفلت لإفلات الفيديو",
-
-  // stepper
-  "step.label": "تقدم التحضير",
-  "step.drop": "الإفلات",
-  "step.inspect": "الفحص",
-  "step.prepare": "التحضير",
-  "step.download": "التنزيل",
 
   // errors
-  "error.title": "لا يمكن معالجة هذا الملف",
   "error.retry": "جرّب ملفًا آخر",
-  "error.not-video": "نوع الفيديو هذا غير مقبول. اختر ملف MP4 أو MOV.",
+  "error.not-video": "نوع الفيديو هذا غير مقبول. اختر ملف MP4 أو MOV أو WebM أو MKV.",
   "error.no-moov": "تعذّرت قراءة هذا الفيديو. قد يكون الملف تالفًا أو بصيغة غير مدعومة.",
   "error.no-mdat": "يبدو هذا الملف غير مكتمل أو تالفًا.",
   "error.no-video": "لم يتم العثور على مسار فيديو داخل هذا الملف.",
@@ -100,6 +77,18 @@ export const ar: Dictionary = {
   "quality.duplicates": "إطارات مكررة",
   "quality.clipped": "إطارات بيضاء بالكامل",
   "quality.sharpness": "متوسط الحدة",
+
+  // conversion + default method
+  "method.clean.name": "نسخة نظيفة",
+  "method.clean.desc": "تنقل الفهرس إلى بداية الملف وتزيل التاريخ والموقع والوسوم الزائدة. تُنسخ الصورة والصوت كما هما.",
+  "method.experimental": "الطرق التجريبية تعيد كتابة التوقيت أو جداول الإطارات. أبلغ مستخدمون عن مقاطع ضبابية أو خاصة أو مخفية بعد استخدامها. النسخة النظيفة هي الخيار الآمن.",
+  "convert.body": "يستخدم {found}، وغالبًا ما يفشل رفعه أو تشغيله. يستطيع ToolTik تحويله إلى H.264 مع صوت AAC على جهازك مباشرة.",
+  "convert.keepOpen": "قد يستغرق ذلك بضع دقائق للمقاطع الطويلة. أبقِ هذه الصفحة مفتوحة.",
+  "convert.action": "حوّل الفيديو",
+  "convert.done": "تم التحويل إلى H.264 وAAC على هذا الجهاز.",
+  "convert.shrink": "هذا الفيديو أكبر من 1080p أو أسرع من 60 إطارًا. نسخة 1080p تُرفع أسرع وتعمل بسهولة أكبر.",
+  "error.convert-failed": "لم ينجح التحويل. ملفك الأصلي لم يتغير.",
+  "error.convert-unavailable": "لا يستطيع هذا المتصفح تحويل هذا الفيديو. جرّب أحدث إصدار من Chrome أو Edge، أو صدّره بصيغة H.264 MP4.",
 
   // method chooser
   "method.title": "الطريقة",
@@ -192,31 +181,16 @@ export const ar: Dictionary = {
   "action.reset": "البدء من جديد",
   "action.another": "معالجة فيديو آخر",
 
-  // progress
-  "progress.title": "جارٍ تحضير الفيديو",
-  "progress.stage.validate": "جارٍ التحقق من الفيديو…",
-  "progress.stage.first-sample": "جارٍ تحسين الإطارات…",
-  "progress.stage.audio": "جارٍ موازنة الصوت…",
-  "progress.stage.metadata": "جارٍ ضبط الجودة…",
-  "progress.stage.assemble": "جارٍ تجميع كل شيء…",
-  "progress.stage.done": "تم",
-  "progress.validating.structural": "جارٍ التحقق من التكامل البنائي…",
-  "progress.validating.payload": "جارٍ التحقق من حفظ الوسائط…",
-  "progress.validating.decoded": "جارٍ مقارنة الإطارات المفكّكة…",
-  "progress.validating.audio": "جارٍ التحقق من حفظ الصوت…",
-  "progress.validating.done": "اكتملت المصادقة",
-  "progress.hint": "كل شيء يحدث على هذا الجهاز. لا يُرفع أي شيء.",
-
   // results
   "result.title": "فيديوك جاهز",
-  "result.subtitle": "النعومة والوضوح محفوظان وجاهزان لتيك توك.",
+  "result.subtitle": "نسخة نظيفة تم فحصها وجاهزة للرفع.",
   "result.stats": "الملخص",
   "result.stat.input": "الحجم الأصلي",
   "result.stat.output": "الحجم بعد المعالجة",
   "result.stat.delta": "الفرق",
   "result.stat.duration": "المدة",
   "result.highlights": "ما الذي تحصل عليه",
-  "result.highlight.ready": "جاهز لرفع سلس بـ60 إطارًا",
+  "result.highlight.ready": "معدل الإطارات الأصلي محفوظ",
   "result.highlight.quality": "الجودة محفوظة دون أي إعادة ترميز",
   "result.highlight.fast": "مُحسّن لرفع أسرع",
   "result.highlight.private": "تُعالج على جهازك فقط",
@@ -242,21 +216,6 @@ export const ar: Dictionary = {
   "result.tiktok.notTested":
     "لم يُختبر على تيك توك. الفحوصات المحلية لا تثبت كيف ستتعامل أي منصة مع هذا الملف.",
 
-  // upload guide
-  "guide.title": "كيف ترفع بأفضل نتيجة",
-  "guide.eyebrow": "خطوة بخطوة",
-  "guide.step1.title": "استخدم متصفح حاسوب",
-  "guide.step1.body":
-    "ارفع من الحاسوب عبر Edge أو Brave أو Chrome. الرفع من الحاسوب يحافظ على الجودة بكثير أفضل من الرفع بالهاتف.",
-  "guide.step2.title": "افتح TikTok Studio",
-  "guide.step2.body":
-    "انتقل إلى tiktok.com أو TikTok Studio وارفع الملف المعالج من حاسوبك.",
-  "guide.step3.title": "تحقّق من هاتفك",
-  "guide.step3.body":
-    "قد يبدو المقطع مشوشًا في معاينة الحاسوب لكنه غالبًا يعمل بشكل طبيعي في تطبيق الهاتف.",
-  "guide.notice":
-    "حتى بعد المعالجة، يواصل تيك توك تطبيق ضغطه الخاص. والنتائج تختلف من مقطع لآخر.",
-
   // footer
   "footer.privacy":
     "الخصوصية: تُعالَج مقاطعك بالكامل داخل متصفحك. لا خوادم ولا رفع ولا تحليلات ولا ملفات تعريف ارتباط.",
@@ -265,5 +224,48 @@ export const ar: Dictionary = {
     "لا يعدّل ToolTik البصمات ولا التجزئة الإدراكية ولا أي شيء متعلق بكشف حقوق النشر.",
 
   // states
-  "status.reading": "جارٍ قراءة الفيديو…",
+
+  // Peek: the cat's own words and the main flow
+  "peek.title": "أطعمني فيديو.",
+  "peek.sub": "أعيد لك نسخة نظيفة يستطيع تيك توك فتحها. لا يغادر الفيديو جهازك أبدًا.",
+  "peek.choose": "اختر فيديو",
+  "peek.drag": "نعم، أفلته!",
+  "peek.look": "دعني أرى.",
+  "peek.found": "هذا يحتاج إلى مضغ.",
+  "peek.capped": "ستكون النسخة المحوّلة بدقة 1080p.",
+  "peek.keep": "اتركه كما هو",
+  "peek.big": "هذا كبير!",
+  "peek.big.body": "الفيديو بدقة {size} وبمعدل {fps} إطارًا في الثانية. أبقِه كما هو، أو أنشئ نسخة 1080p تُرفع أسرع.",
+  "peek.big.keep": "أبقِ الحجم الكامل",
+  "peek.big.shrink": "أنشئ نسخة 1080p",
+  "peek.work.convert": "جارٍ تحويل الصورة والصوت",
+  "peek.work.clean": "جارٍ إنشاء نسخة نظيفة",
+  "peek.work.check": "جارٍ مطابقتها مع الفيديو الأصلي",
+  "peek.done": "تفضّل، إنه لك.",
+  "peek.done.same": "الصورة والصوت كما كانا تمامًا.",
+  "peek.done.converted": "تم تحويله لتيك توك: {size} بمعدل {fps} إطارًا في الثانية.",
+  "peek.saved": "تم الحفظ",
+  "peek.again": "فيديو آخر",
+  "peek.error": "لا أستطيع أكل هذا.",
+  "peek.unsafe": "لم تجتز النسخة الفحوصات، لذا لا يمكن تنزيلها. ملفك الأصلي لم يتغير.",
+  "peek.dev": "جاهز متى شئت.",
+  "peek.changed": "ما الذي تغيّر",
+  "peek.before": "قبل",
+  "peek.after": "بعد",
+  "peek.picture": "الصورة",
+  "peek.sound": "الصوت",
+  "peek.tags": "التواريخ والوسوم",
+  "peek.index": "الفهرس",
+  "peek.same": "كما هو",
+  "peek.now": "كان {from} وأصبح {to}",
+  "peek.tags.removed": "أُزيلت",
+  "peek.tags.none": "لا يوجد",
+  "peek.index.moved": "نُقل إلى البداية",
+  "peek.index.ok": "في البداية أصلًا",
+  "peek.checked": "الفحص",
+  "peek.checks": "اجتاز كل الفحوصات ({n})",
+  "peek.upload": "ثم ارفعه هكذا",
+  "peek.upload.1": "افتح tiktok.com على جهاز كمبيوتر.",
+  "peek.upload.2": "فعّل الرفع بجودة عالية إذا ظهر لك الخيار.",
+  "peek.upload.3": "لا تستخدم موسيقى تيك توك أو نصوصه أو فلاتره أو القص داخله.",
 };

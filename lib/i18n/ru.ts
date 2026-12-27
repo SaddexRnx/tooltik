@@ -7,9 +7,9 @@ import type { Dictionary } from "./en";
 
 export const ru: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | Загрузки в TikTok в более высоком качестве, 100% в вашем браузере",
+  "meta.title": "ToolTik | Подготовка видео для TikTok, 100% в вашем браузере",
   "meta.description":
-    "Подготовьте видео для TikTok в лучшем качестве, полностью в браузере. Без загрузок, без серверов, без слежки.",
+    "Преобразуйте, очистите и проверьте видео для TikTok полностью в браузере. Без загрузок, без серверов, без слежки.",
   "brand.name": "ToolTik",
   "nav.theme": "Тема",
   "nav.theme.light": "Светлая",
@@ -24,39 +24,16 @@ export const ru: Dictionary = {
   "simple.checksDone": "Автоматически проверено перед скачиванием.",
 
   // honesty banner
-  "honesty.title": "Честные ожидания",
   "honesty.body":
-    "Этот метод не даёт 100% гарантии. TikTok часто обновляет свои системы, и он может перестать работать в любой момент.",
-
-  // hero
-  "hero.title.before": "Загружайте в TikTok в",
-  "hero.title.highlight": "более высоком качестве",
-  "hero.title.after": "одним перетаскиванием",
-  "hero.subtitle":
-    "Перетащите видео и получите загрузку с сохранённой детализацией и плавностью. Всё происходит внутри вашего браузера, поэтому ваши материалы никуда не отправляются.",
-  "hero.badge.local": "100% приватно",
-  "hero.badge.noUpload": "Ноль загрузок",
-  "hero.badge.noAccount": "Бесплатно навсегда",
+    "TikTok сжимает каждое видео после загрузки. ToolTik даёт ему чистый совместимый файл, но ни один инструмент не может обещать, каким будет результат.",
 
   // dropzone
-  "drop.title": "Перетащите видео сюда",
-  "drop.subtitle": "или",
-  "drop.browse": "выберите файл",
-  "drop.formats": "MP4 или MOV, H.264 (AVC), до 4 ГБ",
+  "drop.formats": "MP4, MOV, WebM или MKV, до 4 ГБ",
   "drop.selectAria": "Выберите видеофайл для подготовки",
-  "drop.dragging": "Отпустите, чтобы загрузить видео",
-
-  // stepper
-  "step.label": "Прогресс подготовки",
-  "step.drop": "Добавить",
-  "step.inspect": "Проверка",
-  "step.prepare": "Подготовка",
-  "step.download": "Скачать",
 
   // errors
-  "error.title": "Этот файл нельзя обработать",
   "error.retry": "Выбрать другой файл",
-  "error.not-video": "Такой тип видео не принимается. Выберите файл MP4 или MOV.",
+  "error.not-video": "Такой тип видео не принимается. Выберите файл MP4, MOV, WebM или MKV.",
   "error.no-moov": "Не удалось прочитать видео. Файл может быть повреждён или в неподдерживаемом формате.",
   "error.no-mdat": "Этот файл выглядит неполным или повреждённым.",
   "error.no-video": "В этом файле не найдена видеодорожка.",
@@ -100,6 +77,18 @@ export const ru: Dictionary = {
   "quality.duplicates": "Дубликаты кадров",
   "quality.clipped": "Полностью белые кадры",
   "quality.sharpness": "Средняя резкость",
+
+  // conversion + default method
+  "method.clean.name": "Чистая копия",
+  "method.clean.desc": "Переносит индекс в начало и удаляет даты, геоданные и лишние теги. Картинка и звук копируются без изменений.",
+  "method.experimental": "Экспериментальные методы переписывают тайминг или таблицы кадров. Пользователи сообщают о размытых, закрытых или скрытых видео после них. Чистая копия безопаснее.",
+  "convert.body": "В нём используется {found}, такие файлы часто не загружаются или не воспроизводятся. ToolTik может преобразовать его в H.264 со звуком AAC прямо на этом устройстве.",
+  "convert.keepOpen": "Для длинных видео это может занять несколько минут. Не закрывайте страницу.",
+  "convert.action": "Преобразовать видео",
+  "convert.done": "Преобразовано в H.264 и AAC на этом устройстве.",
+  "convert.shrink": "Это видео больше 1080p или быстрее 60 FPS. Версия 1080p быстрее загрузится и легче воспроизводится.",
+  "error.convert-failed": "Преобразовать не удалось. Исходный файл не изменён.",
+  "error.convert-unavailable": "Этот браузер не может преобразовать это видео. Попробуйте свежий Chrome или Edge либо экспортируйте его в H.264 MP4.",
 
   // method chooser
   "method.title": "Метод",
@@ -193,31 +182,16 @@ export const ru: Dictionary = {
   "action.reset": "Начать заново",
   "action.another": "Обработать другое видео",
 
-  // progress
-  "progress.title": "Готовим ваше видео",
-  "progress.stage.validate": "Проверяем ваше видео…",
-  "progress.stage.first-sample": "Оптимизируем кадры…",
-  "progress.stage.audio": "Балансируем звук…",
-  "progress.stage.metadata": "Настраиваем качество…",
-  "progress.stage.assemble": "Собираем всё…",
-  "progress.stage.done": "Готово",
-  "progress.validating.structural": "Проверяем структурную целостность…",
-  "progress.validating.payload": "Проверяем сохранность медиа…",
-  "progress.validating.decoded": "Сравниваем декодированные кадры…",
-  "progress.validating.audio": "Проверяем сохранность звука…",
-  "progress.validating.done": "Проверка завершена",
-  "progress.hint": "Всё происходит на этом устройстве. Ничего не загружается.",
-
   // results
   "result.title": "Ваше видео готово",
-  "result.subtitle": "Плавность и чёткость сохранены, готово для TikTok.",
+  "result.subtitle": "Чистая копия, проверена и готова к загрузке.",
   "result.stats": "Сводка",
   "result.stat.input": "Исходный размер",
   "result.stat.output": "Размер после обработки",
   "result.stat.delta": "Разница",
   "result.stat.duration": "Длительность",
   "result.highlights": "Что вы получаете",
-  "result.highlight.ready": "Готово к плавным загрузкам 60 FPS",
+  "result.highlight.ready": "Исходная частота кадров сохранена",
   "result.highlight.quality": "Качество сохранено, без перекодирования",
   "result.highlight.fast": "Оптимизировано для быстрой загрузки",
   "result.highlight.private": "Обработано только на вашем устройстве",
@@ -243,21 +217,6 @@ export const ru: Dictionary = {
   "result.tiktok.notTested":
     "Не проверялось на TikTok. Локальные проверки не могут доказать, как любая платформа обработает этот файл.",
 
-  // upload guide
-  "guide.title": "Как загружать для лучшего результата",
-  "guide.eyebrow": "Пошагово",
-  "guide.step1.title": "Используйте браузер на компьютере",
-  "guide.step1.body":
-    "Загружайте с ПК через Edge, Brave или Chrome. Загрузки с компьютера сохраняют качество намного лучше загрузок с телефона.",
-  "guide.step2.title": "Откройте TikTok Studio",
-  "guide.step2.body":
-    "Зайдите на tiktok.com или в TikTok Studio и загрузите обработанный файл с компьютера.",
-  "guide.step3.title": "Проверьте на телефоне",
-  "guide.step3.body":
-    "Видео может выглядеть со сбоями в предпросмотре на компьютере, но обычно нормально играет в мобильном приложении.",
-  "guide.notice":
-    "Даже после обработки TikTok применяет своё сжатие. Результаты различаются от видео к видео.",
-
   // footer
   "footer.privacy":
     "Приватность: видео обрабатываются полностью в вашем браузере. Нет серверов, загрузок, аналитики и cookie.",
@@ -266,5 +225,48 @@ export const ru: Dictionary = {
     "ToolTik не изменяет отпечатки, перцептивные хэши и что-либо, связанное с определением авторских прав.",
 
   // states
-  "status.reading": "Читаем ваше видео…",
+
+  // Peek: the cat's own words and the main flow
+  "peek.title": "Накорми меня видео.",
+  "peek.sub": "Ты получишь чистую копию, которую TikTok сможет открыть. Видео не покидает твоё устройство.",
+  "peek.choose": "Выбрать видео",
+  "peek.drag": "Да, отпускай!",
+  "peek.look": "Дай посмотрю.",
+  "peek.found": "Это надо прожевать.",
+  "peek.capped": "Готовая копия будет в 1080p.",
+  "peek.keep": "Оставить как есть",
+  "peek.big": "Ого, большое.",
+  "peek.big.body": "Твоё видео: {size}, {fps} кадров/с. Оставь его таким или сделай копию 1080p, она загрузится быстрее.",
+  "peek.big.keep": "Оставить размер",
+  "peek.big.shrink": "Сделать копию 1080p",
+  "peek.work.convert": "Преобразую картинку и звук",
+  "peek.work.clean": "Делаю чистую копию",
+  "peek.work.check": "Сверяю с твоим видео",
+  "peek.done": "Держи.",
+  "peek.done.same": "Картинка и звук точно такие же, как были.",
+  "peek.done.converted": "Преобразовано для TikTok: {size}, {fps} кадров/с.",
+  "peek.saved": "Сохранено",
+  "peek.again": "Ещё одно",
+  "peek.error": "Это я есть не могу.",
+  "peek.unsafe": "Копия не прошла проверку, поэтому скачать её нельзя. Исходный файл не изменён.",
+  "peek.dev": "Готов, когда скажешь.",
+  "peek.changed": "Что изменилось",
+  "peek.before": "До",
+  "peek.after": "После",
+  "peek.picture": "Картинка",
+  "peek.sound": "Звук",
+  "peek.tags": "Даты и метки",
+  "peek.index": "Индекс",
+  "peek.same": "Без изменений",
+  "peek.now": "Было {from}, стало {to}",
+  "peek.tags.removed": "Удалены",
+  "peek.tags.none": "Не найдены",
+  "peek.index.moved": "Перенесён в начало",
+  "peek.index.ok": "Уже был в начале",
+  "peek.checked": "Проверка",
+  "peek.checks": "Все проверки пройдены: {n}",
+  "peek.upload": "Потом загрузи так",
+  "peek.upload.1": "Открой tiktok.com на компьютере.",
+  "peek.upload.2": "Включи загрузку в высоком качестве, если есть такая опция.",
+  "peek.upload.3": "Не добавляй музыку, текст, фильтры и обрезку в самом TikTok.",
 };

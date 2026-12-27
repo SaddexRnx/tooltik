@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/card";
 import type { MediaInfo } from "@/lib/mp4/inspect";
 import type { PatcherResult } from "@/hooks/use-patcher";
-import { getEngine } from "@/lib/engines/registry";
+import { DEFAULT_ENGINE_ID, getEngine } from "@/lib/engines/registry";
 import { buildReport, serializeReport } from "@/lib/reports/build-report";
 import type { GateId } from "@/lib/validate/gates";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
@@ -150,12 +150,6 @@ export function ResultCard({
       className="mx-auto max-w-2xl"
     >
       <Card className="relative overflow-hidden border-border/70 bg-card/80 shadow-sm backdrop-blur">
-        {/* Subtle spotlight behind the success icon */}
-        <div
-          aria-hidden
-          className="glow-hero pointer-events-none absolute -top-24 left-1/2 h-44 w-80 -translate-x-1/2"
-        />
-
         <CardHeader className="relative pb-4">
           <motion.div variants={item} className="flex items-center gap-3">
             <motion.span
@@ -220,7 +214,9 @@ export function ResultCard({
               <SectionLabel>{t("result.section.method")}</SectionLabel>
               <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                 <FileCog className="size-3.5 text-muted-foreground" />
-                {engine.name}
+                {engine.id === DEFAULT_ENGINE_ID && !devMode
+                  ? t("method.clean.name")
+                  : engine.name}
               </span>
             </div>
             {devMode && (

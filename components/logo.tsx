@@ -34,7 +34,7 @@ export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
       <path d={EAR} fill="currentColor" transform="matrix(-1 0 0 1 64 0)" />
       <path d={eyePath(23.5)} fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
       <path
-        d={eyePath(40.5)}
+        d={eyePath(23.5)}
         fill="currentColor"
         fillRule="evenodd"
         clipRule="evenodd"

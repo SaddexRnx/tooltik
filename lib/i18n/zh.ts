@@ -7,9 +7,8 @@ import type { Dictionary } from "./en";
 
 export const zh: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | 更高质量的 TikTok 上传，100% 在你的浏览器中",
-  "meta.description":
-    "在你的浏览器中为 TikTok 准备更高质量的视频。不上传、无服务器、无追踪。",
+  "meta.title": "ToolTik | 为 TikTok 准备视频，100% 在你的浏览器中",
+  "meta.description": "完全在浏览器中为 TikTok 转换、清理和检查视频。不上传、无服务器、无追踪。",
   "brand.name": "ToolTik",
   "nav.theme": "主题",
   "nav.theme.light": "浅色",
@@ -24,39 +23,15 @@ export const zh: Dictionary = {
   "simple.checksDone": "下载前已自动验证。",
 
   // honesty banner
-  "honesty.title": "诚实的预期",
-  "honesty.body":
-    "此方法并非 100% 保证有效。TikTok 经常更新其系统，随时可能失效。",
-
-  // hero
-  "hero.title.before": "以",
-  "hero.title.highlight": "更高质量",
-  "hero.title.after": "一键上传至 TikTok",
-  "hero.subtitle":
-    "拖入一个视频，得到保留细节与流畅度的上传版本。一切都在你的浏览器内完成，你的素材不会被发送到任何地方。",
-  "hero.badge.local": "100% 隐私",
-  "hero.badge.noUpload": "零上传",
-  "hero.badge.noAccount": "永久免费",
+  "honesty.body": "TikTok 会在上传后压缩每个视频。ToolTik 提供干净、兼容的文件，但没有任何工具能保证最终效果。",
 
   // dropzone
-  "drop.title": "在此拖放你的视频",
-  "drop.subtitle": "或",
-  "drop.browse": "浏览文件",
-  "drop.formats": "MP4 或 MOV，H.264 (AVC)，最大 4 GB",
+  "drop.formats": "MP4、MOV、WebM 或 MKV，最大 4 GB",
   "drop.selectAria": "选择要准备的视频文件",
-  "drop.dragging": "松开以加载你的视频",
-
-  // stepper
-  "step.label": "准备进度",
-  "step.drop": "拖入",
-  "step.inspect": "检查",
-  "step.prepare": "准备",
-  "step.download": "下载",
 
   // errors
-  "error.title": "无法处理此文件",
   "error.retry": "换一个文件",
-  "error.not-video": "不接受此类型的视频。请选择 MP4 或 MOV 文件。",
+  "error.not-video": "不接受此类型的视频。请选择 MP4、MOV、WebM 或 MKV 文件。",
   "error.no-moov": "无法读取此视频。文件可能已损坏或格式不受支持。",
   "error.no-mdat": "此文件似乎不完整或已损坏。",
   "error.no-video": "在此文件中未找到视频轨道。",
@@ -100,6 +75,18 @@ export const zh: Dictionary = {
   "quality.duplicates": "重复帧",
   "quality.clipped": "全白帧",
   "quality.sharpness": "平均清晰度",
+
+  // conversion + default method
+  "method.clean.name": "干净副本",
+  "method.clean.desc": "将索引移到文件开头，并删除日期、位置和多余标签。画面和声音原样复制。",
+  "method.experimental": "实验性方法会改写时间或帧表。有用户反馈使用后视频变模糊、变为私密或被隐藏。干净副本是安全的选择。",
+  "convert.body": "它使用 {found}，经常无法上传或播放。ToolTik 可以直接在此设备上将其转换为 H.264 视频和 AAC 音频。",
+  "convert.keepOpen": "较长的视频可能需要几分钟。请保持此页面打开。",
+  "convert.action": "转换我的视频",
+  "convert.done": "已在此设备上转换为 H.264 和 AAC。",
+  "convert.shrink": "此视频超过 1080p 或 60 FPS。1080p 版本上传更快，播放也更顺畅。",
+  "error.convert-failed": "转换失败。你的原始文件未被更改。",
+  "error.convert-unavailable": "此浏览器无法转换该视频。请尝试最新版 Chrome 或 Edge，或导出为 H.264 MP4。",
 
   // method chooser
   "method.title": "方法",
@@ -193,31 +180,16 @@ export const zh: Dictionary = {
   "action.reset": "重新开始",
   "action.another": "处理另一个视频",
 
-  // progress
-  "progress.title": "正在准备你的视频",
-  "progress.stage.validate": "正在检查你的视频…",
-  "progress.stage.first-sample": "正在优化帧…",
-  "progress.stage.audio": "正在均衡音频…",
-  "progress.stage.metadata": "正在调整质量…",
-  "progress.stage.assemble": "正在打包…",
-  "progress.stage.done": "完成",
-  "progress.validating.structural": "正在检查结构完整性…",
-  "progress.validating.payload": "正在检查媒体保留…",
-  "progress.validating.decoded": "正在对比已解码帧…",
-  "progress.validating.audio": "正在检查音频保留…",
-  "progress.validating.done": "验证完成",
-  "progress.hint": "一切都在此设备上完成。没有上传任何内容。",
-
   // results
   "result.title": "你的视频已就绪",
-  "result.subtitle": "流畅度与清晰度已保留，可以为 TikTok 上传了。",
+  "result.subtitle": "干净副本，已检查，可以上传。",
   "result.stats": "摘要",
   "result.stat.input": "原始大小",
   "result.stat.output": "处理后大小",
   "result.stat.delta": "差异",
   "result.stat.duration": "时长",
   "result.highlights": "你将获得",
-  "result.highlight.ready": "为流畅的 60 FPS 上传做好准备",
+  "result.highlight.ready": "保留原始帧率",
   "result.highlight.quality": "质量已保留，零重编码",
   "result.highlight.fast": "已针对更快的上传进行优化",
   "result.highlight.private": "仅在你的设备上处理",
@@ -243,21 +215,6 @@ export const zh: Dictionary = {
   "result.tiktok.notTested":
     "未在 TikTok 上实测。本地检查无法证明任何平台会如何处理此文件。",
 
-  // upload guide
-  "guide.title": "如何上传以获得最佳效果",
-  "guide.eyebrow": "分步指南",
-  "guide.step1.title": "使用电脑浏览器",
-  "guide.step1.body":
-    "使用电脑上的 Edge、Brave 或 Chrome 上传。桌面端上传对画质的保留远好于手机上传。",
-  "guide.step2.title": "打开 TikTok Studio",
-  "guide.step2.body":
-    "前往 tiktok.com 或 TikTok Studio，从电脑上传处理后的文件。",
-  "guide.step3.title": "在手机上查看",
-  "guide.step3.body":
-    "视频在桌面预览中可能有显示问题，但在手机 App 中通常可以正常播放。",
-  "guide.notice":
-    "即使经过处理，TikTok 仍会应用它自己的压缩。效果因视频而异。",
-
   // footer
   "footer.privacy":
     "隐私：视频完全在你的浏览器内处理。没有服务器、上传、分析或 Cookie。",
@@ -266,5 +223,48 @@ export const zh: Dictionary = {
     "ToolTik 不会修改指纹、感知哈希或任何与版权检测相关的内容。",
 
   // states
-  "status.reading": "正在读取你的视频…",
+
+  // Peek: the cat's own words and the main flow
+  "peek.title": "喂我一个视频。",
+  "peek.sub": "你会拿回一份 TikTok 能打开的干净副本。视频不会离开你的设备。",
+  "peek.choose": "选择视频",
+  "peek.drag": "对，放下来！",
+  "peek.look": "让我看看。",
+  "peek.found": "这个得嚼一嚼。",
+  "peek.capped": "转换后的副本将是 1080p。",
+  "peek.keep": "保持原样",
+  "peek.big": "这个可真大。",
+  "peek.big.body": "你的视频是 {size}，{fps} FPS。可以保持原样，也可以做一份上传更快的 1080p 副本。",
+  "peek.big.keep": "保留原尺寸",
+  "peek.big.shrink": "制作 1080p 副本",
+  "peek.work.convert": "正在转换画面和声音",
+  "peek.work.clean": "正在制作干净的副本",
+  "peek.work.check": "正在与原视频比对",
+  "peek.done": "给你。",
+  "peek.done.same": "画面和声音与原来完全一样。",
+  "peek.done.converted": "已为 TikTok 转换：{size}，{fps} FPS。",
+  "peek.saved": "已保存",
+  "peek.again": "再来一个",
+  "peek.error": "这个我吃不下。",
+  "peek.unsafe": "副本没有通过检查，因此不能下载。你的原始文件没有改动。",
+  "peek.dev": "随时可以开始。",
+  "peek.changed": "改了什么",
+  "peek.before": "之前",
+  "peek.after": "之后",
+  "peek.picture": "画面",
+  "peek.sound": "声音",
+  "peek.tags": "日期和标签",
+  "peek.index": "索引",
+  "peek.same": "未改动",
+  "peek.now": "原为 {from}，现为 {to}",
+  "peek.tags.removed": "已移除",
+  "peek.tags.none": "没有发现",
+  "peek.index.moved": "已移到开头",
+  "peek.index.ok": "原本就在开头",
+  "peek.checked": "检查",
+  "peek.checks": "{n} 项检查全部通过",
+  "peek.upload": "然后这样上传",
+  "peek.upload.1": "在电脑上打开 tiktok.com。",
+  "peek.upload.2": "如果看到高质量上传选项，请打开它。",
+  "peek.upload.3": "不要使用 TikTok 自带的音乐、文字、滤镜和剪辑。",
 };
