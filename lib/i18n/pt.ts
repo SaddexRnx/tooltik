@@ -11,10 +11,6 @@ export const pt: Dictionary = {
   "meta.description":
     "Converta, limpe e verifique seu vídeo para o TikTok, totalmente no seu navegador. Sem uploads, sem servidores, sem rastreamento.",
   "brand.name": "ToolTik",
-  "nav.theme": "Tema",
-  "nav.theme.light": "Claro",
-  "nav.theme.dark": "Escuro",
-  "nav.theme.tint": "Escuro colorido",
   "nav.language": "Mudar idioma",
   "nav.devMode": "Detalhes para desenvolvedores",
   "nav.devMode.show": "Mostrar detalhes para desenvolvedores",

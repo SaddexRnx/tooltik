@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffc928",
+  themeColor: "#0e4a46",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${familjen.variable} ${geistSans.variable} ${geistMono.variable} ${readex.variable} h-full antialiased`}
+      className={`dark ${familjen.variable} ${geistSans.variable} ${geistMono.variable} ${readex.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <AppProviders>{children}</AppProviders>

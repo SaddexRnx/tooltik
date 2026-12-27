@@ -11,10 +11,6 @@ export const ru: Dictionary = {
   "meta.description":
     "Преобразуйте, очистите и проверьте видео для TikTok полностью в браузере. Без загрузок, без серверов, без слежки.",
   "brand.name": "ToolTik",
-  "nav.theme": "Тема",
-  "nav.theme.light": "Светлая",
-  "nav.theme.dark": "Тёмная",
-  "nav.theme.tint": "Тёмная цветная",
   "nav.language": "Сменить язык",
   "nav.devMode": "Подробности для разработчика",
   "nav.devMode.show": "Показать подробности для разработчика",
