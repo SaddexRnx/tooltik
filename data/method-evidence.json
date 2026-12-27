@@ -37,7 +37,7 @@
         "Header durations and timestamps exclude the padding samples, so tools that count samples rather than read headers see a different frame count.",
         "The shared filler NAL is intentionally not decodable; tools that decode every sample report errors in the padding region."
       ],
-      "knownTikTokEvidence": "Adverse user reports only: upload stuck 'under review' (tiktok-quality issue #1), forced-private/takedown reports (NoBlur issues #2-#4), one 'didnt work' report (tiktok-lossless-upload issue #1). No verified positive outcome anywhere.",
+      "knownTikTokEvidence": "Adverse user reports only: upload stuck 'under review' (tiktok-quality issue #1), forced-private/takedown reports (NoBlur issues #2-#4), one 'didnt work' report (tiktok-lossless-upload issue #1). No verified positive outcome anywhere. Update 2026-12-27: prexoptimizer.xyz says TikTok has detected this pattern since August 2026 (blurry, 30fps or 'Only me'), and the author of youpzdev/tiktok-prep reports that inflated frame counts got their own videos hidden (issue #1, 2026-12-23).",
       "localTestStatus": "passed-4-gates",
       "liveTestStatus": "not-performed",
       "sources": [
@@ -104,7 +104,7 @@
         "stts deltas are untouched, so sample timestamps stretch by the divider while the header duration stays the same; local players may present fewer frames or run slower than the source. Timing change is declared to the user.",
         "Eligibility requires an exactly divisible video timescale and duration and a declared 60fps or 120fps; other frame rates are refused."
       ],
-      "knownTikTokEvidence": "README claims only, contradicted internally (README says timescale is inflated, code divides it). The primary source's own research doc states no local MP4 method was found to work 100% after server processing. One unanswered report of mobile glitches after patching.",
+      "knownTikTokEvidence": "README claims only, contradicted internally (README says timescale is inflated, code divides it). The primary source's own research doc states no local MP4 method was found to work 100% after server processing. One unanswered report of mobile glitches after patching. Update 2026-12-27: prexoptimizer.xyz reports that its own timescale method failed a field test on 2026-09-25.",
       "localTestStatus": "passed-4-gates",
       "liveTestStatus": "not-performed",
       "sources": [

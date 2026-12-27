@@ -13,6 +13,7 @@ import { FileInfoCard } from "@/components/file-info-card";
 import { PatchProgress } from "@/components/patch-progress";
 import { MethodComparisonCard } from "@/components/method-comparison-card";
 import { ResultCard } from "@/components/result-card";
+import { ConvertCard } from "@/components/convert-card";
 import { ErrorCard } from "@/components/error-card";
 import { UploadGuide } from "@/components/upload-guide";
 
@@ -35,6 +36,12 @@ export default function Home() {
     methodRuns,
     methodStage,
     selectFile,
+    convertNeed,
+    convertFraction,
+    converted,
+    convert,
+    cancelConvert,
+    skipConvert,
     patch,
     compare,
     cancelCompare,
@@ -92,10 +99,24 @@ export default function Home() {
             <Stepper phase={phase} />
           </div>
 
-          <div data-phase-panel className="min-h-[300px] pb-4">
+          <div data-phase-panel className="min-h-[300px] scroll-mt-20 pb-4">
             <AnimatePresence mode="wait">
               {(phase === "idle" || phase === "inspecting") && (
-                <Dropzone key="dropzone" onFile={selectFile} busy={phase === "inspecting"} />
+                <Dropzone key="dropzone" onFile={(f) => selectFile(f)} busy={phase === "inspecting"} />
+              )}
+
+              {(phase === "convert" || phase === "converting") && convertNeed && file && (
+                <ConvertCard
+                  key="convert"
+                  need={convertNeed}
+                  fileName={file.name}
+                  running={phase === "converting"}
+                  fraction={convertFraction}
+                  onConvert={convert}
+                  onSkip={skipConvert}
+                  onCancel={cancelConvert}
+                  onReset={reset}
+                />
               )}
 
               {showReady && info && (
@@ -112,6 +133,8 @@ export default function Home() {
                   onReset={reset}
                   eligibility={eligibility}
                   normalizedFromFragmented={normalizedFromFragmented}
+                  converted={converted}
+                  onConvert={convert}
                 />
               )}
 

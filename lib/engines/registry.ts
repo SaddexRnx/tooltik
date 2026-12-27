@@ -316,8 +316,13 @@ export const ENGINES: PatchEngine[] = [
   editListSignalEngine,
 ];
 
-export const DEFAULT_ENGINE_ID = ghostFrameEngine.id;
+/**
+ * The clean remux is the default: it is the only method without reports of
+ * hidden, private or removed uploads. The others are experimental and only
+ * offered in developer mode (see data/method-evidence.json).
+ */
+export const DEFAULT_ENGINE_ID = hygieneRemuxEngine.id;
 
 export function getEngine(id: string): PatchEngine {
-  return ENGINES.find((e) => e.id === id) ?? ENGINES[0];
+  return ENGINES.find((e) => e.id === id) ?? hygieneRemuxEngine;
 }

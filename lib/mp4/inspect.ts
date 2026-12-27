@@ -65,7 +65,7 @@ export interface MediaInfo {
   ftypBrand: string;
   /** True when `moov` precedes `mdat` (fast-start). */
   fastStart: boolean;
-  /** True when our/Enhancer signature comment is already present. */
+  /** True for files with the old signature or with ghost frames already added. */
   alreadyPatched: boolean;
   /** True when the patching pipeline supports this codec (H.264/AVC). */
   supported: boolean;
@@ -85,7 +85,10 @@ export interface MediaContext {
   ftypBrand: string;
 }
 
-/** Signature comment written by the TikTok Enhancer server / reference tool. */
+/**
+ * Signature comment written by the TikTok Enhancer server and by older ToolTik
+ * versions. Only used to recognise such files; it is never written any more.
+ */
 export const PATCH_SIGNATURE = "TK8vY5VqBA6hUlo1yuGvNA";
 
 async function readSlice(file: File, start: number, end: number): Promise<Uint8Array> {
@@ -189,10 +192,46 @@ function levelCodecLabel(codecId: string): string {
   }
 }
 
+/**
+ * "mp4a" only says "MPEG audio"; the esds descriptors say which kind. Without
+ * this, MP3 and xHE-AAC tracks were shown as plain AAC.
+ */
+function mp4aLabel(moov: Uint8Array, entry: { start: number; end: number }): string {
+  let p = -1;
+  for (let i = entry.start + 8; i + 4 <= entry.end; i++) {
+    if (readFourCC(moov, i) === "esds") {
+      p = i + 8; // skip fourcc + version/flags
+      break;
+    }
+  }
+  if (p < 0) return "AAC";
+  const descriptor = (tag: number): boolean => {
+    if (p >= entry.end || moov[p] !== tag) return false;
+    p++;
+    while (p < entry.end && moov[p] & 0x80) p++;
+    p++;
+    return true;
+  };
+  if (!descriptor(0x03)) return "AAC";
+  const flags = moov[p + 2];
+  p += 3;
+  if (flags & 0x80) p += 2;
+  if (flags & 0x40) p += 1 + moov[p];
+  if (flags & 0x20) p += 2;
+  if (!descriptor(0x04)) return "AAC";
+  const objectType = moov[p];
+  if (objectType === 0x69 || objectType === 0x6b) return "MP3";
+  if (objectType === 0xad) return "Opus";
+  p += 13;
+  if (objectType !== 0x40 || !descriptor(0x05)) return "AAC";
+  let audioType = moov[p] >> 3;
+  if (audioType === 31) audioType = 32 + (((moov[p] & 7) << 3) | (moov[p + 1] >> 5));
+  if (audioType === 42) return "xHE-AAC";
+  return audioType === 5 || audioType === 29 ? "HE-AAC" : "AAC";
+}
+
 function audioCodecLabel(codecId: string): string {
   switch (codecId) {
-    case "mp4a":
-      return "AAC";
     case "opus":
       return "Opus";
     case "ac-3":
@@ -215,6 +254,9 @@ interface SampleEntryInfo {
   /** Child boxes after the fixed fields (avcC, colr, pasp, btrt, ...). */
   children: BoxRef[];
   avcC: BoxRef | null;
+  /** Position of the entry inside `moov`. */
+  start: number;
+  end: number;
   // audio fields
   channels: number;
   sampleRate: number;
@@ -233,6 +275,8 @@ function parseStsd(
     const fixedStart = entry.start + entry.headerSize;
     const info: SampleEntryInfo = {
       fourcc: entry.type,
+      start: entry.start,
+      end: entry.end,
       width: 0,
       height: 0,
       children: [],
@@ -382,6 +426,10 @@ export async function inspectMedia(file: File): Promise<{
   const { fps, frames } = computeFps(moovBytes, videoStbl, vTimescale);
   const frameCount = readStszCount(moovBytes, vStsz);
 
+  // Ghost frames show up as a large share of tiny identical samples.
+  const tiny = parseStsz(moovBytes, vStsz).filter((size) => size === 8).length;
+  const ghostFrames = tiny > 30 && tiny > frameCount / 2;
+
   const isAvc =
     (vEntry.fourcc === "avc1" || vEntry.fourcc === "avc3") &&
     vEntry.avcC !== null;
@@ -445,7 +493,10 @@ export async function inspectMedia(file: File): Promise<{
         if (aEntry) {
           audio = {
             codecId: aEntry.fourcc,
-            codecLabel: audioCodecLabel(aEntry.fourcc),
+            codecLabel:
+              aEntry.fourcc === "mp4a"
+                ? mp4aLabel(moovBytes, aEntry)
+                : audioCodecLabel(aEntry.fourcc),
             sampleRate: aEntry.sampleRate,
             channels: aEntry.channels,
           };
@@ -480,7 +531,7 @@ export async function inspectMedia(file: File): Promise<{
     isQuickTime,
     ftypBrand: ftypBrand.trim(),
     fastStart: moov.start < mdat.start,
-    alreadyPatched: includesAscii(moovBytes, PATCH_SIGNATURE),
+    alreadyPatched: includesAscii(moovBytes, PATCH_SIGNATURE) || ghostFrames,
     supported: isAvc,
     durationSec,
     video,

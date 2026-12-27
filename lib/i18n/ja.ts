@@ -7,9 +7,8 @@ import type { Dictionary } from "./en";
 
 export const ja: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | より高画質な TikTok アップロード、100% ブラウザ内で",
-  "meta.description":
-    "ブラウザだけで TikTok 用に動画を準備。アップロードなし、サーバーなし、トラッキングなし。",
+  "meta.title": "ToolTik | TikTok 用の動画準備を 100% ブラウザ内で",
+  "meta.description": "TikTok 用の変換、整理、確認をすべてブラウザ内で。アップロードなし、サーバーなし、トラッキングなし。",
   "brand.name": "ToolTik",
   "nav.theme": "テーマ",
   "nav.theme.light": "ライト",
@@ -25,15 +24,13 @@ export const ja: Dictionary = {
 
   // honesty banner
   "honesty.title": "正直な expectations",
-  "honesty.body":
-    "この方法は 100% 保証ではありません。TikTok はシステムを頻繁に更新するため、いつ動かなくなるかもしれません。",
+  "honesty.body": "TikTok はアップロード後にすべての動画を圧縮します。ToolTik は整った互換性の高いファイルを用意しますが、仕上がりを保証できるツールはありません。",
 
   // hero
   "hero.title.before": "ワンドロップで",
-  "hero.title.highlight": "高画質のまま",
-  "hero.title.after": "TikTok にアップロード",
-  "hero.subtitle":
-    "動画をドロップすると、ディテールと滑らかさを保ったアップロード用ファイルが得られます。すべてブラウザ内で完結し、映像はどこにも送信されません。",
+  "hero.title.highlight": "TikTok に使える動画",
+  "hero.title.after": "を準備",
+  "hero.subtitle": "動画をドロップすると、正しくアップロード・再生できる整ったファイルが得られます。すべてブラウザ内で完結し、映像はどこにも送信されません。",
   "hero.badge.local": "100% プライベート",
   "hero.badge.noUpload": "アップロードゼロ",
   "hero.badge.noAccount": "ずっと無料",
@@ -42,7 +39,7 @@ export const ja: Dictionary = {
   "drop.title": "ここに動画をドロップ",
   "drop.subtitle": "または",
   "drop.browse": "ファイルを選ぶ",
-  "drop.formats": "MP4 または MOV、H.264 (AVC)、最大 4 GB",
+  "drop.formats": "MP4、MOV、WebM、MKV、最大 4 GB",
   "drop.selectAria": "準備する動画ファイルを選択",
   "drop.dragging": "離して動画を読み込む",
 
@@ -56,7 +53,7 @@ export const ja: Dictionary = {
   // errors
   "error.title": "このファイルは処理できません",
   "error.retry": "別のファイルを試す",
-  "error.not-video": "この種類の動画は受け付けません。MP4 か MOV ファイルを選んでください。",
+  "error.not-video": "この種類の動画は受け付けません。MP4、MOV、WebM、MKV のファイルを選んでください。",
   "error.no-moov": "この動画を読み込めませんでした。ファイルが壊れているか、未対応の形式の可能性があります。",
   "error.no-mdat": "このファイルは不完全または破損しているようです。",
   "error.no-video": "このファイルに映像トラックが見つかりません。",
@@ -100,6 +97,21 @@ export const ja: Dictionary = {
   "quality.duplicates": "重複フレーム",
   "quality.clipped": "真っ白なフレーム",
   "quality.sharpness": "平均シャープネス",
+
+  // conversion + default method
+  "method.clean.name": "クリーンコピー",
+  "method.clean.desc": "インデックスを先頭に移し、日付・位置情報・余分なタグを削除します。映像と音声はそのままコピーします。",
+  "method.experimental": "実験的な方法はタイミングやフレーム情報を書き換えます。使用後に動画がぼやけた、非公開になった、表示されなくなったという報告があります。安全なのはクリーンコピーです。",
+  "convert.title": "先にこの動画を変換してください",
+  "convert.body": "{found} が使われており、アップロードや再生に失敗しやすい形式です。ToolTik がこの端末上で H.264 と AAC 音声に変換できます。",
+  "convert.keepOpen": "長い動画では数分かかることがあります。このページを開いたままにしてください。",
+  "convert.action": "動画を変換",
+  "convert.skip": "変換せずに続ける",
+  "convert.running": "変換中… {percent}%",
+  "convert.done": "この端末で H.264 と AAC に変換しました。",
+  "convert.shrink": "この動画は 1080p または 60 FPS を超えています。1080p 版のほうが速くアップロードでき、再生も安定します。",
+  "error.convert-failed": "変換できませんでした。元のファイルは変更されていません。",
+  "error.convert-unavailable": "このブラウザではこの動画を変換できません。最新の Chrome か Edge を使うか、H.264 の MP4 で書き出してください。",
 
   // method chooser
   "method.title": "方式",
@@ -210,14 +222,14 @@ export const ja: Dictionary = {
 
   // results
   "result.title": "動画の準備ができました",
-  "result.subtitle": "滑らかさと明瞭さを保ったまま、TikTok へアップロードできます。",
+  "result.subtitle": "確認済みのクリーンコピーです。アップロードできます。",
   "result.stats": "概要",
   "result.stat.input": "元のサイズ",
   "result.stat.output": "処理後のサイズ",
   "result.stat.delta": "差分",
   "result.stat.duration": "長さ",
   "result.highlights": "得られるもの",
-  "result.highlight.ready": "滑らかな 60 FPS アップロードに対応",
+  "result.highlight.ready": "元のフレームレートを維持",
   "result.highlight.quality": "画質を保持、再エンコードなし",
   "result.highlight.fast": "より速いアップロード向けに最適化",
   "result.highlight.private": "あなたのデバイス上だけで処理",
@@ -251,7 +263,7 @@ export const ja: Dictionary = {
     "PC から Edge、Brave、Chrome でアップロードしてください。デスクトップからのアップロードはスマホよりはるかに画質を保てます。",
   "guide.step2.title": "TikTok Studio を開く",
   "guide.step2.body":
-    "tiktok.com または TikTok Studio にアクセスし、処理済みファイルを PC からアップロードします。",
+    "tiktok.com でファイルをアップロードし、高画質アップロードの項目があればオンにします。TikTok 側で音楽、文字、フィルター、トリミングを加えると再処理されるため避けてください。",
   "guide.step3.title": "スマホで確認",
   "guide.step3.body":
     "デスクトップのプレビューでは乱れて見えることがありますが、モバイルアプリでは通常どおり再生されます。",

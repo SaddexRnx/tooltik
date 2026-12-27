@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 
 const HINTS = [
-  { icon: FileVideo, text: "MP4, MOV" },
-  { icon: Timer, text: "H.264 / AVC" },
+  { icon: FileVideo, text: "MP4, MOV, WebM, MKV" },
+  { icon: Timer, text: "H.264, HEVC, VP9, AV1" },
   { icon: HardDrive, text: "≤ 4 GB" },
 ] as const;
 
@@ -130,7 +130,7 @@ export function Dropzone({
         <input
           ref={inputRef}
           type="file"
-          accept="video/mp4,video/quicktime,video/x-m4v,.mp4,.mov,.m4v"
+          accept="video/mp4,video/quicktime,video/x-m4v,.mp4,.mov,.m4v,video/webm,video/x-matroska,.webm,.mkv"
           className="sr-only"
           onChange={(e) => {
             const picked = e.target.files?.[0];

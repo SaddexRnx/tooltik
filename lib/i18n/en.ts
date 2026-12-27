@@ -9,9 +9,9 @@
 
 export const en = {
   // header / chrome
-  "meta.title": "ToolTik | Higher-quality TikTok uploads, 100% in your browser",
+  "meta.title": "ToolTik | Get videos ready for TikTok, 100% in your browser",
   "meta.description":
-    "Prepare your video for TikTok with better quality, entirely in your browser. No uploads, no servers, no tracking.",
+    "Convert, clean and check your video for TikTok, entirely in your browser. No uploads, no servers, no tracking.",
   "brand.name": "ToolTik",
   "nav.theme": "Theme",
   "nav.theme.light": "Light",
@@ -29,14 +29,14 @@ export const en = {
   // honesty banner
   "honesty.title": "Honest expectations",
   "honesty.body":
-    "This method is not 100% guaranteed. TikTok updates its systems often, and it may stop working at any time.",
+    "TikTok compresses every video after upload. ToolTik gives it a clean, compatible file, but no tool can promise how the result will look.",
 
   // hero
-  "hero.title.before": "Upload to TikTok in",
-  "hero.title.highlight": "higher quality",
+  "hero.title.before": "Get your video",
+  "hero.title.highlight": "ready for TikTok",
   "hero.title.after": "with one drop",
   "hero.subtitle":
-    "Drop a video, get back an upload that keeps its detail and smoothness. Everything happens right inside your browser, so your footage never travels anywhere.",
+    "Drop a video, get back a clean file that uploads and plays properly. Everything happens right inside your browser, so your footage never travels anywhere.",
   "hero.badge.local": "100% private",
   "hero.badge.noUpload": "Zero uploads",
   "hero.badge.noAccount": "Free forever",
@@ -45,7 +45,7 @@ export const en = {
   "drop.title": "Drop your video here",
   "drop.subtitle": "or",
   "drop.browse": "browse files",
-  "drop.formats": "MP4 or MOV, H.264 (AVC), up to 4 GB",
+  "drop.formats": "MP4, MOV, WebM or MKV, up to 4 GB",
   "drop.selectAria": "Select a video file to prepare",
   "drop.dragging": "Release to load your video",
 
@@ -59,7 +59,8 @@ export const en = {
   // errors
   "error.title": "This file can't be processed",
   "error.retry": "Try another file",
-  "error.not-video": "This type of video is not accepted. Please choose an MP4 or MOV file.",
+  "error.not-video":
+    "This type of video is not accepted. Please choose an MP4, MOV, WebM or MKV file.",
   "error.no-moov": "We couldn't read this video. The file may be damaged or in an unsupported format.",
   "error.no-mdat": "This file looks incomplete or corrupted.",
   "error.no-video": "No video track found in this file.",
@@ -103,6 +104,21 @@ export const en = {
   "quality.duplicates": "Duplicate frames",
   "quality.clipped": "Fully white frames",
   "quality.sharpness": "Sharpness avg",
+
+  // conversion + default method
+  "method.clean.name": "Clean copy",
+  "method.clean.desc": "Moves the index to the front and removes dates, location and extra tags. Picture and sound are copied as they are.",
+  "method.experimental": "Experimental methods rewrite timing or frame tables. People report blurry, private or hidden uploads after using them. Clean copy is the safe choice.",
+  "convert.title": "Convert this video first",
+  "convert.body": "It uses {found}, which often fails to upload or play. ToolTik can convert it to H.264 with AAC sound, right on this device.",
+  "convert.keepOpen": "This can take a few minutes for long videos. Keep this page open.",
+  "convert.action": "Convert my video",
+  "convert.skip": "Continue without converting",
+  "convert.running": "Converting… {percent}%",
+  "convert.done": "Converted to H.264 and AAC on this device.",
+  "convert.shrink": "This video is larger than 1080p or faster than 60 FPS. A 1080p version uploads faster and is easier to play.",
+  "error.convert-failed": "The conversion didn't work. Your original file was not changed.",
+  "error.convert-unavailable": "This browser can't convert this video. Try the latest Chrome or Edge, or export it as H.264 MP4.",
 
   // method chooser
   "method.title": "Method",
@@ -213,14 +229,14 @@ export const en = {
 
   // results
   "result.title": "Your video is ready",
-  "result.subtitle": "Smoothness and clarity preserved, ready for TikTok.",
+  "result.subtitle": "A clean copy, checked and ready to upload.",
   "result.stats": "Summary",
   "result.stat.input": "Original size",
   "result.stat.output": "Processed size",
   "result.stat.delta": "Difference",
   "result.stat.duration": "Duration",
   "result.highlights": "What you get",
-  "result.highlight.ready": "Ready for smooth 60 FPS uploads",
+  "result.highlight.ready": "Original frame rate kept",
   "result.highlight.quality": "Quality preserved, nothing re-encoded",
   "result.highlight.fast": "Optimized for faster uploading",
   "result.highlight.private": "Processed only on your device",
@@ -254,7 +270,7 @@ export const en = {
     "Upload from a PC using Edge, Brave, or Chrome. Desktop uploads preserve quality far better than phone uploads.",
   "guide.step2.title": "Open TikTok Studio",
   "guide.step2.body":
-    "Go to tiktok.com or TikTok Studio and upload the processed file from your computer.",
+    "Upload the file at tiktok.com and turn on high-quality uploads if you see the option. Don't add music, text, filters or trims there, because that makes TikTok process it again.",
   "guide.step3.title": "Check on your phone",
   "guide.step3.body":
     "The video may look glitchy in the desktop preview but usually plays normally in the mobile app.",

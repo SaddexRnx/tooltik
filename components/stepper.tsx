@@ -18,6 +18,8 @@ function currentIndex(phase: PatcherPhase): number {
     case "idle":
       return 0;
     case "inspecting":
+    case "convert":
+    case "converting":
     case "ready":
     case "error":
       return 1;

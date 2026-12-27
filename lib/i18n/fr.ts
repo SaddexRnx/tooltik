@@ -7,9 +7,9 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | Des uploads TikTok de meilleure qualité, 100 % dans votre navigateur",
+  "meta.title": "ToolTik | Préparez vos vidéos pour TikTok, 100 % dans votre navigateur",
   "meta.description":
-    "Préparez votre vidéo pour TikTok avec une meilleure qualité, entièrement dans votre navigateur. Aucun envoi, aucun serveur, aucun suivi.",
+    "Convertissez, nettoyez et vérifiez votre vidéo pour TikTok, entièrement dans votre navigateur. Aucun envoi, aucun serveur, aucun suivi.",
   "brand.name": "ToolTik",
   "nav.theme": "Thème",
   "nav.theme.light": "Clair",
@@ -26,14 +26,14 @@ export const fr: Dictionary = {
   // honesty banner
   "honesty.title": "Attentes réalistes",
   "honesty.body":
-    "Cette méthode n'est pas garantie à 100 %. TikTok met souvent ses systèmes à jour et cette méthode peut cesser de fonctionner à tout moment.",
+    "TikTok compresse chaque vidéo après l'envoi. ToolTik lui fournit un fichier propre et compatible, mais aucun outil ne peut garantir le rendu final.",
 
   // hero
-  "hero.title.before": "Publiez sur TikTok en",
-  "hero.title.highlight": "meilleure qualité",
+  "hero.title.before": "Votre vidéo",
+  "hero.title.highlight": "prête pour TikTok",
   "hero.title.after": "en un glissé",
   "hero.subtitle":
-    "Déposez une vidéo, récupérez un envoi qui conserve ses détails et sa fluidité. Tout se passe dans votre navigateur, votre fichier ne voyage jamais.",
+    "Déposez une vidéo, récupérez un fichier propre qui s'envoie et se lit correctement. Tout se passe dans votre navigateur, votre fichier ne quitte jamais votre appareil.",
   "hero.badge.local": "100 % privé",
   "hero.badge.noUpload": "Zéro envoi",
   "hero.badge.noAccount": "Gratuit pour toujours",
@@ -42,7 +42,7 @@ export const fr: Dictionary = {
   "drop.title": "Déposez votre vidéo ici",
   "drop.subtitle": "ou",
   "drop.browse": "parcourez vos fichiers",
-  "drop.formats": "MP4 ou MOV, H.264 (AVC), jusqu'à 4 Go",
+  "drop.formats": "MP4, MOV, WebM ou MKV, jusqu'à 4 Go",
   "drop.selectAria": "Choisir un fichier vidéo à préparer",
   "drop.dragging": "Relâchez pour charger votre vidéo",
 
@@ -56,7 +56,8 @@ export const fr: Dictionary = {
   // errors
   "error.title": "Ce fichier ne peut pas être traité",
   "error.retry": "Essayer un autre fichier",
-  "error.not-video": "Ce type de vidéo n'est pas accepté. Choisissez un fichier MP4 ou MOV.",
+  "error.not-video":
+    "Ce type de vidéo n'est pas accepté. Choisissez un fichier MP4, MOV, WebM ou MKV.",
   "error.no-moov": "Impossible de lire cette vidéo. Le fichier est peut-être endommagé ou dans un format non pris en charge.",
   "error.no-mdat": "Ce fichier semble incomplet ou corrompu.",
   "error.no-video": "Aucune piste vidéo trouvée dans ce fichier.",
@@ -100,6 +101,21 @@ export const fr: Dictionary = {
   "quality.duplicates": "Images dupliquées",
   "quality.clipped": "Images entièrement blanches",
   "quality.sharpness": "Netteté moyenne",
+
+  // conversion + default method
+  "method.clean.name": "Copie propre",
+  "method.clean.desc": "Place l'index au début et supprime les dates, la localisation et les balises superflues. L'image et le son sont copiés tels quels.",
+  "method.experimental": "Les méthodes expérimentales réécrivent la cadence ou les tables d'images. Des utilisateurs signalent des vidéos floues, privées ou masquées après usage. La copie propre est le choix sûr.",
+  "convert.title": "Convertissez d'abord cette vidéo",
+  "convert.body": "Elle utilise {found}, qui pose souvent problème à l'envoi ou à la lecture. ToolTik peut la convertir en H.264 avec son AAC, directement sur cet appareil.",
+  "convert.keepOpen": "Cela peut prendre quelques minutes pour les longues vidéos. Gardez cette page ouverte.",
+  "convert.action": "Convertir ma vidéo",
+  "convert.skip": "Continuer sans convertir",
+  "convert.running": "Conversion… {percent} %",
+  "convert.done": "Convertie en H.264 et AAC sur cet appareil.",
+  "convert.shrink": "Cette vidéo dépasse 1080p ou 60 IPS. Une version 1080p s'envoie plus vite et se lit plus facilement.",
+  "error.convert-failed": "La conversion a échoué. Votre fichier d'origine n'a pas été modifié.",
+  "error.convert-unavailable": "Ce navigateur ne peut pas convertir cette vidéo. Essayez la dernière version de Chrome ou Edge, ou exportez-la en MP4 H.264.",
 
   // method chooser
   "method.title": "Méthode",
@@ -212,14 +228,14 @@ export const fr: Dictionary = {
 
   // results
   "result.title": "Votre vidéo est prête",
-  "result.subtitle": "Fluidité et netteté préservées, prête pour TikTok.",
+  "result.subtitle": "Une copie propre, vérifiée et prête à envoyer.",
   "result.stats": "Résumé",
   "result.stat.input": "Taille d'origine",
   "result.stat.output": "Taille après traitement",
   "result.stat.delta": "Différence",
   "result.stat.duration": "Durée",
   "result.highlights": "Ce que vous obtenez",
-  "result.highlight.ready": "Prêt pour des envois fluides en 60 IPS",
+  "result.highlight.ready": "Cadence d'origine conservée",
   "result.highlight.quality": "Qualité préservée, aucun réencodage",
   "result.highlight.fast": "Optimisé pour un envoi plus rapide",
   "result.highlight.private": "Traité uniquement sur votre appareil",
@@ -253,7 +269,7 @@ export const fr: Dictionary = {
     "Téléchargez depuis un PC avec Edge, Brave ou Chrome. Les envois depuis un ordinateur conservent bien mieux la qualité que depuis un téléphone.",
   "guide.step2.title": "Ouvrez TikTok Studio",
   "guide.step2.body":
-    "Rendez-vous sur tiktok.com ou TikTok Studio et téléversez le fichier traité depuis votre ordinateur.",
+    "Envoyez le fichier sur tiktok.com et activez l'envoi en haute qualité si l'option apparaît. N'ajoutez là-bas ni musique, ni texte, ni filtre, ni coupe, car TikTok la traiterait à nouveau.",
   "guide.step3.title": "Vérifiez sur votre téléphone",
   "guide.step3.body":
     "La vidéo peut sembler buggée dans l'aperçu ordinateur mais se joue généralement normalement dans l'application mobile.",
