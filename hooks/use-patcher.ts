@@ -43,11 +43,22 @@ import {
   webCodecsAvailable,
 } from "@/lib/validate/decode";
 import { type GateId, type ValidationReport, runValidation } from "@/lib/validate/gates";
+import {
+  type ConvertNeed,
+  type SourceFacts,
+  conversionNeed,
+  convertForUpload,
+  describeMatroska,
+  isMatroska,
+} from "@/lib/convert/convert";
+import { isDevMode } from "@/lib/dev-mode";
 import type { ComparisonRowReport } from "@/lib/reports/build-report";
 
 export type PatcherPhase =
   | "idle"
   | "inspecting"
+  | "convert"
+  | "converting"
   | "ready"
   | "patching"
   | "validating"
@@ -178,6 +189,15 @@ export function usePatcher() {
   // True while a fragmented source was normalized before inspection.
   const [normalizedFromFragmented, setNormalizedFromFragmented] = React.useState(false);
 
+  // Conversion to H.264 + AAC, for files that can't be prepared as they are.
+  const [convertNeed, setConvertNeed] = React.useState<ConvertNeed | null>(null);
+  const [convertFraction, setConvertFraction] = React.useState(0);
+  const [converted, setConverted] = React.useState(false);
+  // Facts of the file the user picked, and which streams a conversion re-encoded.
+  const [source, setSource] = React.useState<SourceFacts | null>(null);
+  const [reencoded, setReencoded] = React.useState({ video: false, audio: false });
+  const convertAbortRef = React.useRef<AbortController | null>(null);
+
   const contextRef = React.useRef<MediaContext | null>(null);
   const infoRef = React.useRef<MediaInfo | null>(null);
   const resultUrlRef = React.useRef<string | null>(null);
@@ -224,11 +244,15 @@ export function usePatcher() {
     setMethodRuns(null);
     setMethodStage({});
     setNormalizedFromFragmented(false);
+    convertAbortRef.current?.abort();
+    setConvertNeed(null);
+    setConverted(false);
+    setSource(null);
     setProgress({ stage: "validate", percent: 0 });
   }, [revokeResult]);
 
   const selectFile = React.useCallback(
-    async (next: File) => {
+    async (next: File, from: "pick" | "skip" | "converted" = "pick") => {
       if (busyRef.current) return;
       busyRef.current = true;
       revokeResult();
@@ -248,7 +272,20 @@ export function usePatcher() {
       setMethodRuns(null);
       setMethodStage({});
       setNormalizedFromFragmented(false);
+      setConvertNeed(null);
+      setConverted(from === "converted");
+      if (from !== "converted") setReencoded({ video: false, audio: false });
+      if (from === "pick") setSource(null);
       try {
+        if (await isMatroska(next)) {
+          setSource(await describeMatroska(next));
+          setConvertNeed({
+            found: /\.webm$/i.test(next.name) ? "WebM" : "MKV",
+            optional: false,
+          });
+          setPhase("convert");
+          return;
+        }
         if (!(isAcceptedFile(next) || (await looksLikeMp4(next)))) {
           setPhase("error");
           setErrorCode("not-video");
@@ -259,19 +296,39 @@ export function usePatcher() {
         // Streamed recordings keep their samples in fragments: rebuild one
         // progressive file first so inspection/patching see regular tables.
         const wasFragmented = await isFragmentedFile(next);
-        const source = wasFragmented ? await remuxFragmented(next) : next;
+        const progressive = wasFragmented ? await remuxFragmented(next) : next;
         setNormalizedFromFragmented(wasFragmented);
-        const { info: mediaInfo, context } = await inspectMedia(source);
+        const { info: mediaInfo, context } = await inspectMedia(progressive);
+        const quality = buildQualityReport(context, mediaInfo);
+        if (from === "pick") {
+          setSource({
+            video: mediaInfo.video.codecLabel,
+            audio: mediaInfo.audio ? mediaInfo.audio.codecLabel : null,
+            width: mediaInfo.video.width,
+            height: mediaInfo.video.height,
+            durationSec: mediaInfo.durationSec,
+            indexAtFront: wasFragmented || mediaInfo.fastStart,
+            hasTags: quality.findings.some((f) => f.id === "metadata"),
+          });
+        }
+        const need = from === "pick" ? conversionNeed(mediaInfo) : null;
+        if (need) {
+          setConvertNeed(need);
+          setPhase("convert");
+          return;
+        }
         contextRef.current = context;
         infoRef.current = mediaInfo;
         setInfo(mediaInfo);
-        setReport(buildQualityReport(context, mediaInfo));
-        setEligibility(computeEligibility(source, mediaInfo));
+        setReport(quality);
+        setEligibility(computeEligibility(progressive, mediaInfo));
         // Forensic baseline (spec): independent-parser cross-check of the
         // INPUT plus a real decode run for decoded-FPS/error evidence.
         const [structureReport, decodeBaseline] = await Promise.all([
-          validateStructure(source).catch(() => null),
-          decodeRun(source, context).catch(
+          validateStructure(progressive).catch(() => null),
+          // Only the developer panel shows this; the download gates decode
+          // both files themselves.
+          !isDevMode() ? null : decodeRun(progressive, context).catch(
             (err): DecodeRunResult => ({
               available: false,
               mode: "full",
@@ -305,6 +362,48 @@ export function usePatcher() {
     },
     [revokeResult],
   );
+
+  /** Converts the picked file on this device, then inspects the result. */
+  const convert = React.useCallback(async () => {
+    const source = fileRef.current;
+    if (!source || busyRef.current) return;
+    busyRef.current = true;
+    const abort = new AbortController();
+    convertAbortRef.current = abort;
+    setConvertFraction(0);
+    setPhase("converting");
+    try {
+      const output = await convertForUpload(source, {
+        onProgress: setConvertFraction,
+        onPlan: setReencoded,
+        signal: abort.signal,
+      });
+      if (abort.signal.aborted) return;
+      busyRef.current = false;
+      await selectFile(output, "converted");
+    } catch (err) {
+      // After "start over" the screen already shows something else.
+      if (convertAbortRef.current !== abort || fileRef.current !== source) return;
+      const { code } = asPatchError(err);
+      if (code === "cancelled") {
+        setPhase("convert");
+      } else {
+        setErrorCode(code);
+        setPhase("error");
+      }
+    } finally {
+      if (convertAbortRef.current === abort) {
+        convertAbortRef.current = null;
+        busyRef.current = false;
+      }
+    }
+  }, [selectFile]);
+
+  const cancelConvert = React.useCallback(() => convertAbortRef.current?.abort(), []);
+
+  const skipConvert = React.useCallback(() => {
+    if (fileRef.current) void selectFile(fileRef.current, "skip");
+  }, [selectFile]);
 
   const patch = React.useCallback(
     async (opts: PatchRunOptions = {}) => {
@@ -516,6 +615,14 @@ export function usePatcher() {
     methodRuns,
     methodStage,
     selectFile,
+    convertNeed,
+    convertFraction,
+    converted,
+    source,
+    reencoded,
+    convert,
+    cancelConvert,
+    skipConvert,
     patch,
     compare,
     cancelCompare,
@@ -524,6 +631,7 @@ export function usePatcher() {
     /** True while a file is being read, patched, validated or compared. */
     busy:
       phase === "inspecting" ||
+      phase === "converting" ||
       phase === "patching" ||
       phase === "validating" ||
       phase === "comparing",

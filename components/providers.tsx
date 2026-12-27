@@ -25,9 +25,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
-      disableTransitionOnChange
     >
       <LanguageProvider>
         {/* Respect prefers-reduced-motion for every Framer Motion animation. */}

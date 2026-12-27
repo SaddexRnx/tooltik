@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Compiled decoder:
+    "public/xhe-aac/**",
     // Plain CommonJS Playwright harness scripts:
     "tests/e2e/*.cjs",
   ]),

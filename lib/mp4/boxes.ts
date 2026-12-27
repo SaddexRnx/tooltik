@@ -399,6 +399,9 @@ export type PatchErrorCode =
   | "reencode-failed"
   | "timescale-indivisible"
   | "already-has-edit-list"
+  | "convert-unavailable"
+  | "convert-failed"
+  | "cancelled"
   | "unknown";
 
 /** Error carrying a stable code so the UI can translate it. */

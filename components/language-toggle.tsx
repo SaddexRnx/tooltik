@@ -23,7 +23,7 @@ export function LanguageToggle() {
           size="sm"
           aria-label={`${t("nav.language")}: ${current?.label ?? lang}`}
           title={`${t("nav.language")}: ${current?.label ?? lang}`}
-          className="gap-1.5 px-2.5 text-muted-foreground hover:text-foreground"
+          className="h-11 gap-1.5 px-2 text-foreground"
         >
           <Languages className="size-4" />
           <motion.span
@@ -31,7 +31,7 @@ export function LanguageToggle() {
             initial={{ y: -6, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.18 }}
-            className="text-xs font-semibold tracking-wide"
+            className="text-sm font-semibold"
           >
             {current?.short ?? "EN"}
           </motion.span>

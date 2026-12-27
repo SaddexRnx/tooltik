@@ -549,9 +549,11 @@ export async function remuxFragmented(file: File): Promise<File> {
   if (newMdatStart + contentLen > 0xffff_ffff) throw new PatchError("too-large");
 
   const stcos = new Map<number, Uint8Array>();
+  // One running position for ALL tracks: their samples follow each other in
+  // mdat. Restarting it per track pointed the audio at the video bytes.
+  let pos = newMdatStart;
   for (const plan of kept) {
     const offsets: number[] = [];
-    let pos = newMdatStart;
     for (const s of plan.samples) {
       offsets.push(pos);
       pos += s.size;

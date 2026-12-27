@@ -30,7 +30,8 @@
 const path = require("node:path");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
-const pw = require("C:/Users/ilyes/AppData/Roaming/npm/node_modules/@playwright/cli/node_modules/playwright");
+// Install Playwright anywhere and point PLAYWRIGHT_PATH at it if it is not local.
+const pw = require(process.env.PLAYWRIGHT_PATH || "playwright");
 
 const BASE = process.env.E2E_BASE || "http://127.0.0.1:7789";
 const FIXTURE = process.env.E2E_FIXTURE
@@ -134,6 +135,8 @@ async function main() {
   const browser = launched.browser;
 
   const context = await browser.newContext();
+  // The comparison table and technical rows are part of developer mode.
+  await context.addInitScript(() => localStorage.setItem("toolt-dev", "1"));
   const page = await context.newPage();
 
   // In-page network instrumentation: fetch/XHR/beacon recording survives
@@ -699,6 +702,8 @@ async function main() {
   await ctx2.addInitScript(() => {
     Object.defineProperty(window, "Worker", { value: undefined, configurable: true });
   });
+  // The comparison table and technical rows are part of developer mode.
+  await ctx2.addInitScript(() => localStorage.setItem("toolt-dev", "1"));
   const page2 = await ctx2.newPage();
   const fallbackErrors = [];
   page2.on("console", (m) => {
@@ -869,8 +874,8 @@ async function main() {
     pageSideWebsockets: report.websockets,
     externalFetch: externalFetch.slice(0, 10),
     externalXhr: externalXhr.slice(0, 10),
-    nonGetFetch: (net.fetch || []).filter((r) => r.method !== "GET").map((r) => ({ method: r.method, url: r.url })),
-    nonGetXhr: (net.xhr || []).filter((r) => r.method !== "GET").map((r) => ({ method: r.method, url: r.url })),
+    nonGetFetch: (net.fetch || []).filter((r) => !["GET", "HEAD"].includes(r.method)).map((r) => ({ method: r.method, url: r.url })),
+    nonGetXhr: (net.xhr || []).filter((r) => !["GET", "HEAD"].includes(r.method)).map((r) => ({ method: r.method, url: r.url })),
     evaluateFailed: !!net.evaluateFailed,
   };
   check(!net.evaluateFailed, "in-page network instrumentation installed");
@@ -889,7 +894,7 @@ async function main() {
   check(
     report.network.instrumented.nonGetFetch.length === 0 &&
       report.network.instrumented.nonGetXhr.length === 0,
-    "no non-GET fetch/XHR calls (nothing uploaded)",
+    "no fetch/XHR that could carry data (nothing uploaded)",
   );
 
   finish(report, browser);

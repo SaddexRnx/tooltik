@@ -44,7 +44,7 @@ import type { QualityFinding, QualityReport } from "@/lib/mp4/quality";
 import type { PatchRunOptions } from "@/hooks/use-patcher";
 import type { DecodeRunResult } from "@/lib/validate/decode";
 import type { StructureReport } from "@/lib/validate/structure";
-import { ENGINES } from "@/lib/engines/registry";
+import { DEFAULT_ENGINE_ID, ENGINES } from "@/lib/engines/registry";
 import {
   type EngineEligibility,
   eligibilityFor,
@@ -197,6 +197,8 @@ export function FileInfoCard({
   onReset,
   eligibility,
   normalizedFromFragmented,
+  converted,
+  onConvert,
 }: {
   info: MediaInfo;
   report: QualityReport | null;
@@ -209,6 +211,9 @@ export function FileInfoCard({
   onReset: () => void;
   eligibility: EngineEligibility[];
   normalizedFromFragmented: boolean;
+  /** The file was just converted to H.264 + AAC on this device. */
+  converted: boolean;
+  onConvert: () => void;
 }) {
   const { t } = useI18n();
   const video = info.video;
@@ -216,6 +221,12 @@ export function FileInfoCard({
   const devMode = useDevMode();
   const [scrub, setScrub] = React.useState(true);
   const [flatten, setFlatten] = React.useState(report?.isVfr ?? false);
+
+  // Experimental methods exist only in developer mode.
+  React.useEffect(() => {
+    if (!devMode && engineId !== DEFAULT_ENGINE_ID) onEngineChange(DEFAULT_ENGINE_ID);
+  }, [devMode, engineId, onEngineChange]);
+  const oversized = Math.min(video.width, video.height) > 1080 || video.fps > 61;
 
   const selectedEligibility = eligibilityFor(eligibility, engineId);
   // No eligibility list (never computed) must not block the run.
@@ -386,6 +397,21 @@ export function FileInfoCard({
             </motion.div>
           )}
 
+          {converted && (
+            <motion.div variants={item} className="py-4 text-sm text-muted-foreground">
+              {t("convert.done")}
+            </motion.div>
+          )}
+
+          {oversized && !converted && (
+            <motion.div variants={item} className="space-y-3 py-4 text-sm text-muted-foreground">
+              <p>{t("convert.shrink")}</p>
+              <Button variant="outline" size="sm" onClick={onConvert}>
+                {t("convert.action")}
+              </Button>
+            </motion.div>
+          )}
+
           {normalizedFromFragmented && (
             <motion.div variants={item} className="py-4">
               <Alert className="border-border bg-muted/50">
@@ -485,7 +511,20 @@ export function FileInfoCard({
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
               {t("method.title")}
             </div>
-            <ul className="space-y-2">
+            {!devMode && (
+              <div className="rounded-md border border-foreground/50 bg-foreground/[0.04] px-3 py-2.5">
+                <div className="text-sm font-medium">{t("method.clean.name")}</div>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {t("method.clean.desc")}
+                </p>
+              </div>
+            )}
+            {devMode && (
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {t("method.experimental")}
+              </p>
+            )}
+            <ul className="space-y-2" hidden={!devMode}>
               {ENGINES.map((engine) => {
                 const active = engine.id === engineId;
                 const entry = eligibilityFor(eligibility, engine.id);
@@ -565,16 +604,16 @@ export function FileInfoCard({
             </ul>
           </motion.div>
 
-          <motion.div variants={item} className="space-y-3 py-4">
+          <motion.div variants={item} className="space-y-3 py-4" hidden={engineId === DEFAULT_ENGINE_ID}>
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
               {t("options.title")}
             </div>
-            <ToggleRow
+            {engineId !== DEFAULT_ENGINE_ID && <ToggleRow
               checked={scrub}
               onChange={setScrub}
               label={t("option.scrub")}
               desc={t("option.scrub.desc")}
-            />
+            />}
             {report?.isVfr && engineId === "ghost-frame" && (
               <ToggleRow
                 checked={flatten}
@@ -593,13 +632,13 @@ export function FileInfoCard({
               <RotateCcw className="size-4" />
               {t("action.reset")}
             </Button>
-            <Button
+            {devMode && <Button
               variant="outline"
               onClick={() => onCompare(runOptions)}
               className="gap-2 transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]"
             >
               {t("method.runAll")}
-            </Button>
+            </Button>}
             <Button
               disabled={!selectedSupported}
               onClick={() => onPatch(runOptions)}

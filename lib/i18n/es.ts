@@ -7,9 +7,9 @@ import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | Subidas a TikTok de mayor calidad, 100% en tu navegador",
+  "meta.title": "ToolTik | Prepara videos para TikTok, 100% en tu navegador",
   "meta.description":
-    "Prepara tu video para TikTok con mejor calidad, totalmente en tu navegador. Sin subidas, sin servidores, sin rastreo.",
+    "Convierte, limpia y revisa tu video para TikTok, totalmente en tu navegador. Sin subidas, sin servidores, sin rastreo.",
   "brand.name": "ToolTik",
   "nav.theme": "Tema",
   "nav.theme.light": "Claro",
@@ -24,39 +24,16 @@ export const es: Dictionary = {
   "simple.checksDone": "Verificado automáticamente antes de descargar.",
 
   // honesty banner
-  "honesty.title": "Expectativas honestas",
   "honesty.body":
-    "Este método no está 100% garantizado. TikTok actualiza sus sistemas con frecuencia y puede dejar de funcionar en cualquier momento.",
-
-  // hero
-  "hero.title.before": "Sube a TikTok en",
-  "hero.title.highlight": "mayor calidad",
-  "hero.title.after": "con una sola entrega",
-  "hero.subtitle":
-    "Suelta un video y recibe una versión que conserva el detalle y la fluidez. Todo ocurre dentro de tu navegador, así que tu material nunca viaja a ningún lado.",
-  "hero.badge.local": "100% privado",
-  "hero.badge.noUpload": "Cero subidas",
-  "hero.badge.noAccount": "Gratis para siempre",
+    "TikTok comprime todos los videos después de subirlos. ToolTik le da un archivo limpio y compatible, pero ninguna herramienta puede prometer cómo se verá.",
 
   // dropzone
-  "drop.title": "Suelta tu video aquí",
-  "drop.subtitle": "o",
-  "drop.browse": "explora archivos",
-  "drop.formats": "MP4 o MOV, H.264 (AVC), hasta 4 GB",
+  "drop.formats": "MP4, MOV, WebM o MKV, hasta 4 GB",
   "drop.selectAria": "Selecciona un archivo de video para preparar",
-  "drop.dragging": "Suelta para cargar tu video",
-
-  // stepper
-  "step.label": "Progreso de preparación",
-  "step.drop": "Entregar",
-  "step.inspect": "Inspeccionar",
-  "step.prepare": "Preparar",
-  "step.download": "Descargar",
 
   // errors
-  "error.title": "Este archivo no se puede procesar",
   "error.retry": "Prueba otro archivo",
-  "error.not-video": "Este tipo de video no se acepta. Elige un archivo MP4 o MOV.",
+  "error.not-video": "Este tipo de video no se acepta. Elige un archivo MP4, MOV, WebM o MKV.",
   "error.no-moov": "No pudimos leer este video. El archivo puede estar dañado o en un formato no compatible.",
   "error.no-mdat": "Este archivo parece incompleto o corrupto.",
   "error.no-video": "No se encontró pista de video en este archivo.",
@@ -100,6 +77,18 @@ export const es: Dictionary = {
   "quality.duplicates": "Fotogramas duplicados",
   "quality.clipped": "Fotogramas completamente blancos",
   "quality.sharpness": "Nitidez media",
+
+  // conversion + default method
+  "method.clean.name": "Copia limpia",
+  "method.clean.desc": "Mueve el índice al principio y elimina fechas, ubicación y etiquetas extra. La imagen y el sonido se copian tal cual.",
+  "method.experimental": "Los métodos experimentales reescriben los tiempos o las tablas de fotogramas. Hay usuarios que reportan videos borrosos, privados u ocultos tras usarlos. La copia limpia es la opción segura.",
+  "convert.body": "Usa {found}, que a menudo falla al subirse o reproducirse. ToolTik puede convertirlo a H.264 con sonido AAC en este dispositivo.",
+  "convert.keepOpen": "Puede tardar unos minutos en videos largos. Mantén esta página abierta.",
+  "convert.action": "Convertir mi video",
+  "convert.done": "Convertido a H.264 y AAC en este dispositivo.",
+  "convert.shrink": "Este video supera 1080p o 60 FPS. Una versión en 1080p se sube más rápido y se reproduce mejor.",
+  "error.convert-failed": "La conversión no funcionó. Tu archivo original no se modificó.",
+  "error.convert-unavailable": "Este navegador no puede convertir este video. Prueba la última versión de Chrome o Edge, o expórtalo como MP4 H.264.",
 
   // method chooser
   "method.title": "Método",
@@ -193,31 +182,16 @@ export const es: Dictionary = {
   "action.reset": "Empezar de nuevo",
   "action.another": "Procesar otro video",
 
-  // progress
-  "progress.title": "Preparando tu video",
-  "progress.stage.validate": "Comprobando tu video…",
-  "progress.stage.first-sample": "Optimizando fotogramas…",
-  "progress.stage.audio": "Equilibrando audio…",
-  "progress.stage.metadata": "Ajustando calidad…",
-  "progress.stage.assemble": "Empaquetando todo…",
-  "progress.stage.done": "Listo",
-  "progress.validating.structural": "Comprobando integridad estructural…",
-  "progress.validating.payload": "Comprobando preservación del medio…",
-  "progress.validating.decoded": "Comparando fotogramas decodificados…",
-  "progress.validating.audio": "Comprobando preservación del audio…",
-  "progress.validating.done": "Validación completa",
-  "progress.hint": "Todo ocurre en este dispositivo. No se sube nada.",
-
   // results
   "result.title": "Tu video está listo",
-  "result.subtitle": "Fluidez y claridad preservadas, listo para TikTok.",
+  "result.subtitle": "Una copia limpia, revisada y lista para subir.",
   "result.stats": "Resumen",
   "result.stat.input": "Tamaño original",
   "result.stat.output": "Tamaño procesado",
   "result.stat.delta": "Diferencia",
   "result.stat.duration": "Duración",
   "result.highlights": "Lo que obtienes",
-  "result.highlight.ready": "Listo para subidas fluidas de 60 FPS",
+  "result.highlight.ready": "Fotogramas por segundo originales",
   "result.highlight.quality": "Calidad preservada, nada recodificado",
   "result.highlight.fast": "Optimizado para subidas más rápidas",
   "result.highlight.private": "Procesado solo en tu dispositivo",
@@ -243,21 +217,6 @@ export const es: Dictionary = {
   "result.tiktok.notTested":
     "No probado en TikTok. Las comprobaciones locales no pueden demostrar cómo procesará cualquier plataforma este archivo.",
 
-  // upload guide
-  "guide.title": "Cómo subir para mejores resultados",
-  "guide.eyebrow": "Paso a paso",
-  "guide.step1.title": "Usa un navegador de computadora",
-  "guide.step1.body":
-    "Sube desde una PC con Edge, Brave o Chrome. Las subidas de escritorio preservan la calidad mucho mejor que las de teléfono.",
-  "guide.step2.title": "Abre TikTok Studio",
-  "guide.step2.body":
-    "Ve a tiktok.com o TikTok Studio y sube el archivo procesado desde tu computadora.",
-  "guide.step3.title": "Comprueba en tu teléfono",
-  "guide.step3.body":
-    "El video puede verse con fallos en la vista previa de escritorio pero suele reproducirse con normalidad en la app móvil.",
-  "guide.notice":
-    "Incluso después de procesar, TikTok aplica su propia compresión. Los resultados varían de video a video.",
-
   // footer
   "footer.privacy":
     "Privacidad: los videos se procesan completamente en tu navegador. No hay servidores, subidas, análisis ni cookies.",
@@ -266,5 +225,48 @@ export const es: Dictionary = {
     "ToolTik no modifica huellas digitales, hashes perceptuales ni nada relacionado con la detección de derechos de autor.",
 
   // states
-  "status.reading": "Leyendo tu video…",
+
+  // Peek: the cat's own words and the main flow
+  "peek.title": "Dame un vídeo.",
+  "peek.sub": "Te devuelvo una copia limpia que TikTok puede abrir. Nunca sale de tu dispositivo.",
+  "peek.choose": "Elegir un vídeo",
+  "peek.drag": "¡Sí, suéltalo!",
+  "peek.look": "A ver.",
+  "peek.found": "Este hay que masticarlo.",
+  "peek.capped": "La copia convertida será de 1080p.",
+  "peek.keep": "Dejarlo como está",
+  "peek.big": "Este es grande.",
+  "peek.big.body": "Tu vídeo es de {size} a {fps} FPS. Déjalo así o crea una copia de 1080p que se sube más rápido.",
+  "peek.big.keep": "Mantener el tamaño",
+  "peek.big.shrink": "Crear copia de 1080p",
+  "peek.work.convert": "Convirtiendo imagen y sonido",
+  "peek.work.clean": "Creando una copia limpia",
+  "peek.work.check": "Comparándola con tu vídeo",
+  "peek.done": "Todo tuyo.",
+  "peek.done.same": "La imagen y el sonido están exactamente igual.",
+  "peek.done.converted": "Convertido para TikTok: {size} a {fps} FPS.",
+  "peek.saved": "Guardado",
+  "peek.again": "Otro vídeo",
+  "peek.error": "Este no me lo puedo comer.",
+  "peek.unsafe": "La copia no pasó las comprobaciones, así que no se puede descargar. Tu archivo original no ha cambiado.",
+  "peek.dev": "Listo cuando quieras.",
+  "peek.changed": "Qué ha cambiado",
+  "peek.before": "Antes",
+  "peek.after": "Después",
+  "peek.picture": "Imagen",
+  "peek.sound": "Sonido",
+  "peek.tags": "Fechas y etiquetas",
+  "peek.index": "Índice",
+  "peek.same": "Sin tocar",
+  "peek.now": "{from}, ahora {to}",
+  "peek.tags.removed": "Eliminadas",
+  "peek.tags.none": "No había",
+  "peek.index.moved": "Movido al principio",
+  "peek.index.ok": "Ya estaba al principio",
+  "peek.checked": "Comprobado",
+  "peek.checks": "Las {n} comprobaciones, superadas",
+  "peek.upload": "Después, súbelo así",
+  "peek.upload.1": "Abre tiktok.com en un ordenador.",
+  "peek.upload.2": "Activa la subida en alta calidad si aparece la opción.",
+  "peek.upload.3": "No añadas música, texto, filtros ni recortes en TikTok.",
 } as const;

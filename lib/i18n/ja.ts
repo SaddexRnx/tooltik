@@ -7,9 +7,8 @@ import type { Dictionary } from "./en";
 
 export const ja: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | より高画質な TikTok アップロード、100% ブラウザ内で",
-  "meta.description":
-    "ブラウザだけで TikTok 用に動画を準備。アップロードなし、サーバーなし、トラッキングなし。",
+  "meta.title": "ToolTik | TikTok 用の動画準備を 100% ブラウザ内で",
+  "meta.description": "TikTok 用の変換、整理、確認をすべてブラウザ内で。アップロードなし、サーバーなし、トラッキングなし。",
   "brand.name": "ToolTik",
   "nav.theme": "テーマ",
   "nav.theme.light": "ライト",
@@ -24,39 +23,15 @@ export const ja: Dictionary = {
   "simple.checksDone": "ダウンロード前に自動検証済み。",
 
   // honesty banner
-  "honesty.title": "正直な expectations",
-  "honesty.body":
-    "この方法は 100% 保証ではありません。TikTok はシステムを頻繁に更新するため、いつ動かなくなるかもしれません。",
-
-  // hero
-  "hero.title.before": "ワンドロップで",
-  "hero.title.highlight": "高画質のまま",
-  "hero.title.after": "TikTok にアップロード",
-  "hero.subtitle":
-    "動画をドロップすると、ディテールと滑らかさを保ったアップロード用ファイルが得られます。すべてブラウザ内で完結し、映像はどこにも送信されません。",
-  "hero.badge.local": "100% プライベート",
-  "hero.badge.noUpload": "アップロードゼロ",
-  "hero.badge.noAccount": "ずっと無料",
+  "honesty.body": "TikTok はアップロード後にすべての動画を圧縮します。ToolTik は整った互換性の高いファイルを用意しますが、仕上がりを保証できるツールはありません。",
 
   // dropzone
-  "drop.title": "ここに動画をドロップ",
-  "drop.subtitle": "または",
-  "drop.browse": "ファイルを選ぶ",
-  "drop.formats": "MP4 または MOV、H.264 (AVC)、最大 4 GB",
+  "drop.formats": "MP4、MOV、WebM、MKV、最大 4 GB",
   "drop.selectAria": "準備する動画ファイルを選択",
-  "drop.dragging": "離して動画を読み込む",
-
-  // stepper
-  "step.label": "準備の進行状況",
-  "step.drop": "ドロップ",
-  "step.inspect": "調査",
-  "step.prepare": "準備",
-  "step.download": "ダウンロード",
 
   // errors
-  "error.title": "このファイルは処理できません",
   "error.retry": "別のファイルを試す",
-  "error.not-video": "この種類の動画は受け付けません。MP4 か MOV ファイルを選んでください。",
+  "error.not-video": "この種類の動画は受け付けません。MP4、MOV、WebM、MKV のファイルを選んでください。",
   "error.no-moov": "この動画を読み込めませんでした。ファイルが壊れているか、未対応の形式の可能性があります。",
   "error.no-mdat": "このファイルは不完全または破損しているようです。",
   "error.no-video": "このファイルに映像トラックが見つかりません。",
@@ -100,6 +75,18 @@ export const ja: Dictionary = {
   "quality.duplicates": "重複フレーム",
   "quality.clipped": "真っ白なフレーム",
   "quality.sharpness": "平均シャープネス",
+
+  // conversion + default method
+  "method.clean.name": "クリーンコピー",
+  "method.clean.desc": "インデックスを先頭に移し、日付・位置情報・余分なタグを削除します。映像と音声はそのままコピーします。",
+  "method.experimental": "実験的な方法はタイミングやフレーム情報を書き換えます。使用後に動画がぼやけた、非公開になった、表示されなくなったという報告があります。安全なのはクリーンコピーです。",
+  "convert.body": "{found} が使われており、アップロードや再生に失敗しやすい形式です。ToolTik がこの端末上で H.264 と AAC 音声に変換できます。",
+  "convert.keepOpen": "長い動画では数分かかることがあります。このページを開いたままにしてください。",
+  "convert.action": "動画を変換",
+  "convert.done": "この端末で H.264 と AAC に変換しました。",
+  "convert.shrink": "この動画は 1080p または 60 FPS を超えています。1080p 版のほうが速くアップロードでき、再生も安定します。",
+  "error.convert-failed": "変換できませんでした。元のファイルは変更されていません。",
+  "error.convert-unavailable": "このブラウザではこの動画を変換できません。最新の Chrome か Edge を使うか、H.264 の MP4 で書き出してください。",
 
   // method chooser
   "method.title": "方式",
@@ -193,31 +180,16 @@ export const ja: Dictionary = {
   "action.reset": "やり直す",
   "action.another": "別の動画を処理",
 
-  // progress
-  "progress.title": "動画を準備しています",
-  "progress.stage.validate": "動画をチェック中…",
-  "progress.stage.first-sample": "フレームを最適化中…",
-  "progress.stage.audio": "音声を均している…",
-  "progress.stage.metadata": "品質を調整中…",
-  "progress.stage.assemble": "まとめています…",
-  "progress.stage.done": "完了",
-  "progress.validating.structural": "構造の整合性を確認中…",
-  "progress.validating.payload": "メディアの保存を確認中…",
-  "progress.validating.decoded": "デコード済みフレームを比較中…",
-  "progress.validating.audio": "音声の保存を確認中…",
-  "progress.validating.done": "検証完了",
-  "progress.hint": "すべてこのデバイス上で行われます。何もアップロードされません。",
-
   // results
   "result.title": "動画の準備ができました",
-  "result.subtitle": "滑らかさと明瞭さを保ったまま、TikTok へアップロードできます。",
+  "result.subtitle": "確認済みのクリーンコピーです。アップロードできます。",
   "result.stats": "概要",
   "result.stat.input": "元のサイズ",
   "result.stat.output": "処理後のサイズ",
   "result.stat.delta": "差分",
   "result.stat.duration": "長さ",
   "result.highlights": "得られるもの",
-  "result.highlight.ready": "滑らかな 60 FPS アップロードに対応",
+  "result.highlight.ready": "元のフレームレートを維持",
   "result.highlight.quality": "画質を保持、再エンコードなし",
   "result.highlight.fast": "より速いアップロード向けに最適化",
   "result.highlight.private": "あなたのデバイス上だけで処理",
@@ -243,21 +215,6 @@ export const ja: Dictionary = {
   "result.tiktok.notTested":
     "TikTok では未テスト。ローカル検証では、どのプラットフォームがこのファイルをどう処理するかは証明できません。",
 
-  // upload guide
-  "guide.title": "より良い結果のためのアップロード方法",
-  "guide.eyebrow": "ステップバイステップ",
-  "guide.step1.title": "パソコンのブラウザを使う",
-  "guide.step1.body":
-    "PC から Edge、Brave、Chrome でアップロードしてください。デスクトップからのアップロードはスマホよりはるかに画質を保てます。",
-  "guide.step2.title": "TikTok Studio を開く",
-  "guide.step2.body":
-    "tiktok.com または TikTok Studio にアクセスし、処理済みファイルを PC からアップロードします。",
-  "guide.step3.title": "スマホで確認",
-  "guide.step3.body":
-    "デスクトップのプレビューでは乱れて見えることがありますが、モバイルアプリでは通常どおり再生されます。",
-  "guide.notice":
-    "処理後でも TikTok は独自の圧縮を行います。結果は動画ごとに異なります。",
-
   // footer
   "footer.privacy":
     "プライバシー：動画は完全にブラウザ内で処理されます。サーバー、アップロード、解析、Cookie はありません。",
@@ -266,5 +223,48 @@ export const ja: Dictionary = {
     "ToolTik はフィンガープリント、知覚ハッシュ、著作権検出に関わる一切を変更しません。",
 
   // states
-  "status.reading": "動画を読み込んでいます…",
+
+  // Peek: the cat's own words and the main flow
+  "peek.title": "動画をちょうだい。",
+  "peek.sub": "TikTokで開けるきれいなコピーを返します。動画が端末の外に出ることはありません。",
+  "peek.choose": "動画を選ぶ",
+  "peek.drag": "そう、離して！",
+  "peek.look": "見せて。",
+  "peek.found": "これはよく噛まないと。",
+  "peek.capped": "変換後のコピーは1080pになります。",
+  "peek.keep": "このまま使う",
+  "peek.big": "これは大きいね。",
+  "peek.big.body": "動画は{size}、{fps} FPSです。このまま使うか、アップロードが速い1080pのコピーを作れます。",
+  "peek.big.keep": "元のサイズのまま",
+  "peek.big.shrink": "1080pのコピーを作る",
+  "peek.work.convert": "映像と音声を変換しています",
+  "peek.work.clean": "きれいなコピーを作っています",
+  "peek.work.check": "元の動画と照合しています",
+  "peek.done": "はい、どうぞ。",
+  "peek.done.same": "映像と音声は元のままです。",
+  "peek.done.converted": "TikTok用に変換しました：{size}、{fps} FPS。",
+  "peek.saved": "保存しました",
+  "peek.again": "別の動画",
+  "peek.error": "これは食べられない。",
+  "peek.unsafe": "コピーが検査に合格しなかったため、ダウンロードできません。元のファイルは変更されていません。",
+  "peek.dev": "いつでもどうぞ。",
+  "peek.changed": "変わったところ",
+  "peek.before": "前",
+  "peek.after": "後",
+  "peek.picture": "映像",
+  "peek.sound": "音声",
+  "peek.tags": "日付とタグ",
+  "peek.index": "索引",
+  "peek.same": "変更なし",
+  "peek.now": "{from}から{to}へ",
+  "peek.tags.removed": "削除しました",
+  "peek.tags.none": "見つかりません",
+  "peek.index.moved": "先頭に移動",
+  "peek.index.ok": "もともと先頭",
+  "peek.checked": "検査",
+  "peek.checks": "{n}項目すべて合格",
+  "peek.upload": "アップロードのしかた",
+  "peek.upload.1": "パソコンでtiktok.comを開きます。",
+  "peek.upload.2": "高画質アップロードの項目があればオンにします。",
+  "peek.upload.3": "TikTok内の音楽、文字、フィルター、トリミングは使わないでください。",
 };
