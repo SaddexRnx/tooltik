@@ -4,9 +4,9 @@
 
 **[Use it at tooltik.sdxrnx.xyz](https://tooltik.sdxrnx.xyz)**
 
-Prepare a video so TikTok keeps more of its detail, entirely in your browser. Drop a file, get back an upload-optimized version. Nothing is uploaded, there is no server, no account, and no analytics.
+Get a video ready for TikTok, entirely in your browser. Drop a file, get back a clean, compatible one that uploads and plays properly. Nothing is uploaded, there is no server, no account, and no analytics.
 
-One thing to be upfront about: this is not guaranteed. TikTok changes its systems often and always applies its own compression on top. ToolTik improves the input you give it, it does not turn off TikTok's compression. Results vary from video to video.
+One thing to be upfront about: this is not guaranteed. TikTok changes its systems often and always applies its own compression on top. ToolTik fixes the file you give it, it does not turn off TikTok's compression. Results vary from video to video.
 
 ## Why I made it
 
@@ -14,14 +14,21 @@ I noticed how much detail TikTok was stripping out of my uploads. I can't contro
 
 ## How it works
 
-ToolTik rewrites the MP4 container without touching the actual video and audio bytes. It offers four preparation methods:
+### 1. Convert, only if needed
+
+Videos saved from other apps often use formats TikTok refuses with "couldn't decode": VP9, HEVC, AV1, 10-bit H.264, or xHE-AAC, Opus and MP3 sound, and WebM or MKV files. ToolTik spots these and offers to convert them to H.264 with AAC, on your device. A stream that is already fine is copied, not re-encoded. Videos above 1080p or 60 fps get an optional 1080p version.
+
+### 2. Prepare
+
+The default is a **clean copy**: the index goes first, dates, location and extra tags are removed, and the video and audio bytes stay exactly as they were.
+
+Developer mode also shows three experimental container methods. They are not the default, because people report blurry, private or hidden uploads after using them. The evidence is in [`data/method-evidence.json`](./data/method-evidence.json).
 
 | Method | What it changes in the file |
 | --- | --- |
 | **Ghost frames** | Declares a much higher number of frames. The extra entries point at one tiny empty frame, so the real picture data stays as it was |
 | **Timescale divide** | Declares a lower frame rate (60 fps as 30, 120 fps as 30) while keeping every frame |
 | **Edit list signal** | Adds an edit list with a speed marker and a tag |
-| **Hygiene remux** | Puts the index first, cleans up names, and removes timestamps and identifying details. It makes no claim about quality |
 
 Each method is checked for eligibility against your specific file (codec, frame rate, existing edit list), and ones that do not apply are skipped with a reason instead of failing.
 
@@ -50,15 +57,15 @@ npm run build
 npm run start
 ```
 
-Requires Node 20+ and npm 10+. No ffmpeg, no backend, no environment variables.
+Requires Node 20+ and npm 10+. No backend and no environment variables.
 
 Other scripts:
 
 ```bash
 npm run lint
-npm test                        # 840-check structural suite
+npm test                        # 864-check structural suite
 npx tsx tests/bench.ts          # benchmarks
-node tests/e2e/run.cjs          # 76-check browser e2e, needs a server on 127.0.0.1:7789
+node tests/e2e/run.cjs          # browser e2e, needs Playwright (PLAYWRIGHT_PATH) and a server on 127.0.0.1:7789
 npx tsx tests/make-fixtures.ts  # regenerate test fixtures
 ```
 
@@ -66,7 +73,7 @@ npx tsx tests/make-fixtures.ts  # regenerate test fixtures
 
 The rule is simple: no passing evidence, no download.
 
-The 840-check structural suite runs the real browser-targeted library in Node against fixtures, asserts every invariant, cross-checks with MP4Box.js, includes negative fixtures that must fail closed, verifies SHA-256 against FIPS vectors, and checks translation key parity. The 76-check browser suite runs the four gates in real WebCodecs, checks downloads and hashes, and instruments the network to confirm zero external requests.
+The 864-check structural suite runs the real browser-targeted library in Node against fixtures, asserts every invariant, cross-checks with MP4Box.js, includes negative fixtures that must fail closed, verifies SHA-256 against FIPS vectors, and checks translation key parity. The browser suite runs the four gates in real WebCodecs, checks downloads and hashes, and instruments the network to confirm zero external requests.
 
 ## Layout
 
@@ -77,7 +84,8 @@ hooks/use-patcher.ts    orchestration and progress
 lib/
   i18n/                 en.ts is the source of truth, 8 typed dictionaries
   mp4/                  zero-dependency ISOBMFF parser and transformer
-  engines/              the four patch implementations
+  convert/              optional conversion to H.264 + AAC (Mediabunny, WebCodecs)
+  engines/              the four container methods
   methods/              eligibility and method runner
   validate/             the four fail-closed gates
   integrity/            SHA-256 in a Web Worker
@@ -88,7 +96,7 @@ tests/                  structural suite, benchmarks, fixtures, e2e
 Design decisions worth knowing:
 
 - The whole file is never loaded. `scanTopLevel()` reads 16 byte headers and only the metadata box is parsed. Output blobs stream from the original file with `slice()`.
-- Nothing is re-encoded, so media bytes stay identical.
+- Preparing never re-encodes, so media bytes stay identical. Only the separate, optional conversion step does.
 - The MP4 core has zero dependencies, and the project keeps it that way.
 - Eligibility is checked before execution, so unsupported methods are skipped rather than failing.
 
@@ -100,7 +108,7 @@ Three themes: warm cream light, slate-teal dark, and a plum and gold tinted dark
 
 ## Limits
 
-- H.264 (AVC) in MP4 or MOV only. HEVC inputs are detected and refused with the codec named in the message.
+- Conversion needs a browser that can decode the source. HEVC depends on the device's hardware.
 - Up to 4 GB.
 - Download requires WebCodecs H.264 support, so Chromium browsers are fully supported. Elsewhere the decode gate fails closed.
 - Memory use is the metadata box plus a bit of overhead, usually a few dozen MB even for multi-GB files. Hashing runs in 8 MB slices in a worker.
@@ -113,7 +121,7 @@ Three themes: warm cream light, slate-teal dark, and a plum and gold tinted dark
 
 **"Already processed" warning.** Start from your original file, not an output.
 
-**"Uses H.265 (HEVC)" error.** Convert first: `ffmpeg -i in.mov -c:v libx264 -c:a aac out.mp4`, or set the codec to H.264 in your editor's export settings.
+**"This browser can't convert this video."** Try the latest Chrome or Edge, or convert it yourself: `ffmpeg -i in.mov -c:v libx264 -c:a aac out.mp4`, or set the codec to H.264 in your editor's export settings.
 
 **Large files are slow.** Work is staged with cooperative yields. Keep the tab focused.
 

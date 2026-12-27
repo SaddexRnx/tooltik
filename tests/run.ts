@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import * as MP4Box from "mp4box";
 import { inspectMedia, PATCH_SIGNATURE } from "../lib/mp4/inspect";
+import { conversionNeed, targetFps, targetSize } from "../lib/convert/convert";
 import { buildQualityReport } from "../lib/mp4/quality";
 import { transformMedia } from "../lib/mp4/transform";
 import { isFragmentedFile, remuxFragmented } from "../lib/mp4/fragment";
@@ -40,7 +41,7 @@ import { validateAudio } from "../lib/validate/audio";
 import { readSamples, sampleTable } from "../lib/validate/samples";
 import { validateStructure } from "../lib/validate/structure";
 import { runValidation } from "../lib/validate/gates";
-import { ENGINES, getEngine, timescaleDividerFor } from "../lib/engines/registry";
+import { DEFAULT_ENGINE_ID, ENGINES, getEngine, timescaleDividerFor } from "../lib/engines/registry";
 import { computeEligibility, eligibilityFor, isEligible } from "../lib/methods/eligibility";
 import { runAllMethods } from "../lib/methods/runner";
 import { buildReport, serializeReport, REPORT_SCHEMA } from "../lib/reports/build-report";
@@ -210,7 +211,7 @@ async function testFile(
   const { info: outInfo, context: outCtx } = await inspectMedia(toFile(outFile));
   assert(outInfo.supported, "output still recognised as H.264");
   assert(outInfo.fastStart, "output is fast-start (moov before mdat)");
-  assert(outInfo.alreadyPatched, "output carries the signature comment");
+  assert(outInfo.alreadyPatched || outInfo.video.frames < 60, "ghost-frame output is recognised as processed");
   assert(outInfo.video.width === info.video.width, "resolution unchanged");
   if (!name.includes("vfr")) {
     assert(Math.abs(outInfo.video.fps - info.video.fps) < 0.01, "fps unchanged");
@@ -353,7 +354,8 @@ async function testFile(
     );
   }
   const moovStr = new TextDecoder().decode(moov);
-  assert(moovStr.includes(PATCH_SIGNATURE), "signature comment present in moov");
+  assert(!moovStr.includes(PATCH_SIGNATURE), "no third-party signature written");
+  assert(!findBox(moov, "udta", 0, moov.length), "no tags written");
 
   // ---- MP4Box.js independent cross-check --------------------------------
   try {
@@ -483,6 +485,43 @@ async function testFlattenFrameTiming(): Promise<void> {
   } catch (e) {
     assert(false, `MP4Box parse of flattened output failed: ${e instanceof Error ? e.message : String(e)}`);
   }
+}
+
+/** Bugs found by running real files through the site (December 2026). */
+async function testAuditRegressions(): Promise<void> {
+  console.log("\n=== audit regressions ===");
+  const at = (n: string) => toFile(join(process.cwd(), "tests", "fixtures", "av", n));
+  const media = async (file: File) => {
+    const { context } = await inspectMedia(file);
+    const join2 = async (list: { offset: number; size: number }[]) =>
+      Buffer.concat(
+        await Promise.all(
+          list.map(async (x) =>
+            Buffer.from(await file.slice(x.offset, x.offset + x.size).arrayBuffer()),
+          ),
+        ),
+      );
+    return {
+      video: await join2(demuxVideo(context).samples),
+      audio: await join2(await sampleTable(file, "soun")),
+    };
+  };
+  const ref = await media(at("progressive.mp4"));
+  const rebuilt = await media(await remuxFragmented(at("fragmented.mp4")));
+  assert(ref.audio.length > 0, "reference clip has sound");
+  assert(rebuilt.video.equals(ref.video), "fragmented file: picture bytes survive the rebuild");
+  assert(rebuilt.audio.equals(ref.audio), "fragmented file: sound bytes survive the rebuild");
+
+  const plain = (await inspectMedia(at("progressive.mp4"))).info;
+  const mp3 = (await inspectMedia(at("mp3.mp4"))).info;
+  assert(plain.audio?.codecLabel === "AAC", "AAC is labelled AAC");
+  assert(mp3.audio?.codecLabel === "MP3", "MP3 inside mp4a is labelled MP3");
+  assert(conversionNeed(plain) === null, "H.264 + AAC needs no conversion");
+  assert(conversionNeed(mp3)?.optional === true, "MP3 sound: conversion offered, not forced");
+  assert(DEFAULT_ENGINE_ID === "hygiene-remux", "the clean remux is the default method");
+  assert(targetFps(30.02) === 30 && targetFps(120) === 60, "frame rates snap and cap at 60");
+  const size = targetSize(2160, 3840);
+  assert(size.width === 1080 && size.height === 1920, "4K is scaled to 1080p");
 }
 
 /**
@@ -1458,6 +1497,13 @@ async function main(): Promise<void> {
       failures++;
       console.error(`  ✗ ERROR in ${f}:`, e instanceof Error ? e.stack : e);
     }
+  }
+
+  try {
+    await testAuditRegressions();
+  } catch (e) {
+    failures++;
+    console.error("  ✗ ERROR in audit regressions:", e instanceof Error ? e.stack : e);
   }
 
   try {

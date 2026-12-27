@@ -43,11 +43,14 @@ import {
   webCodecsAvailable,
 } from "@/lib/validate/decode";
 import { type GateId, type ValidationReport, runValidation } from "@/lib/validate/gates";
+import { type ConvertNeed, conversionNeed, convertForUpload, isMatroska } from "@/lib/convert/convert";
 import type { ComparisonRowReport } from "@/lib/reports/build-report";
 
 export type PatcherPhase =
   | "idle"
   | "inspecting"
+  | "convert"
+  | "converting"
   | "ready"
   | "patching"
   | "validating"
@@ -178,6 +181,12 @@ export function usePatcher() {
   // True while a fragmented source was normalized before inspection.
   const [normalizedFromFragmented, setNormalizedFromFragmented] = React.useState(false);
 
+  // Conversion to H.264 + AAC, for files that can't be prepared as they are.
+  const [convertNeed, setConvertNeed] = React.useState<ConvertNeed | null>(null);
+  const [convertFraction, setConvertFraction] = React.useState(0);
+  const [converted, setConverted] = React.useState(false);
+  const convertAbortRef = React.useRef<AbortController | null>(null);
+
   const contextRef = React.useRef<MediaContext | null>(null);
   const infoRef = React.useRef<MediaInfo | null>(null);
   const resultUrlRef = React.useRef<string | null>(null);
@@ -224,11 +233,14 @@ export function usePatcher() {
     setMethodRuns(null);
     setMethodStage({});
     setNormalizedFromFragmented(false);
+    convertAbortRef.current?.abort();
+    setConvertNeed(null);
+    setConverted(false);
     setProgress({ stage: "validate", percent: 0 });
   }, [revokeResult]);
 
   const selectFile = React.useCallback(
-    async (next: File) => {
+    async (next: File, from: "pick" | "skip" | "converted" = "pick") => {
       if (busyRef.current) return;
       busyRef.current = true;
       revokeResult();
@@ -248,7 +260,17 @@ export function usePatcher() {
       setMethodRuns(null);
       setMethodStage({});
       setNormalizedFromFragmented(false);
+      setConvertNeed(null);
+      setConverted(from === "converted");
       try {
+        if (await isMatroska(next)) {
+          setConvertNeed({
+            found: /\.webm$/i.test(next.name) ? "WebM" : "MKV",
+            optional: false,
+          });
+          setPhase("convert");
+          return;
+        }
         if (!(isAcceptedFile(next) || (await looksLikeMp4(next)))) {
           setPhase("error");
           setErrorCode("not-video");
@@ -262,6 +284,12 @@ export function usePatcher() {
         const source = wasFragmented ? await remuxFragmented(next) : next;
         setNormalizedFromFragmented(wasFragmented);
         const { info: mediaInfo, context } = await inspectMedia(source);
+        const need = from === "pick" ? conversionNeed(mediaInfo) : null;
+        if (need) {
+          setConvertNeed(need);
+          setPhase("convert");
+          return;
+        }
         contextRef.current = context;
         infoRef.current = mediaInfo;
         setInfo(mediaInfo);
@@ -305,6 +333,47 @@ export function usePatcher() {
     },
     [revokeResult],
   );
+
+  /** Converts the picked file on this device, then inspects the result. */
+  const convert = React.useCallback(async () => {
+    const source = fileRef.current;
+    if (!source || busyRef.current) return;
+    busyRef.current = true;
+    const abort = new AbortController();
+    convertAbortRef.current = abort;
+    setConvertFraction(0);
+    setPhase("converting");
+    try {
+      const output = await convertForUpload(source, {
+        onProgress: setConvertFraction,
+        signal: abort.signal,
+      });
+      if (abort.signal.aborted) return;
+      busyRef.current = false;
+      await selectFile(output, "converted");
+    } catch (err) {
+      // After "start over" the screen already shows something else.
+      if (convertAbortRef.current !== abort || fileRef.current !== source) return;
+      const { code } = asPatchError(err);
+      if (code === "cancelled") {
+        setPhase("convert");
+      } else {
+        setErrorCode(code);
+        setPhase("error");
+      }
+    } finally {
+      if (convertAbortRef.current === abort) {
+        convertAbortRef.current = null;
+        busyRef.current = false;
+      }
+    }
+  }, [selectFile]);
+
+  const cancelConvert = React.useCallback(() => convertAbortRef.current?.abort(), []);
+
+  const skipConvert = React.useCallback(() => {
+    if (fileRef.current) void selectFile(fileRef.current, "skip");
+  }, [selectFile]);
 
   const patch = React.useCallback(
     async (opts: PatchRunOptions = {}) => {
@@ -516,6 +585,12 @@ export function usePatcher() {
     methodRuns,
     methodStage,
     selectFile,
+    convertNeed,
+    convertFraction,
+    converted,
+    convert,
+    cancelConvert,
+    skipConvert,
     patch,
     compare,
     cancelCompare,
@@ -524,6 +599,7 @@ export function usePatcher() {
     /** True while a file is being read, patched, validated or compared. */
     busy:
       phase === "inspecting" ||
+      phase === "converting" ||
       phase === "patching" ||
       phase === "validating" ||
       phase === "comparing",

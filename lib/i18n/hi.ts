@@ -7,9 +7,9 @@ import type { Dictionary } from "./en";
 
 export const hi: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | बेहतर क्वालिटी वाले TikTok अपलोड, 100% आपके ब्राउज़र में",
+  "meta.title": "ToolTik | वीडियो को TikTok के लिए तैयार करें, 100% आपके ब्राउज़र में",
   "meta.description":
-    "अपने वीडियो को बेहतर क्वालिटी के साथ TikTok के लिए तैयार करें, पूरी तरह आपके ब्राउज़र में। कोई अपलोड नहीं, कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।",
+    "अपने वीडियो को TikTok के लिए बदलें, साफ़ करें और जाँचें, पूरी तरह आपके ब्राउज़र में। कोई अपलोड नहीं, कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।",
   "brand.name": "ToolTik",
   "nav.theme": "थीम",
   "nav.theme.light": "लाइट",
@@ -26,14 +26,14 @@ export const hi: Dictionary = {
   // honesty banner
   "honesty.title": "ईमानदार अपेक्षाएँ",
   "honesty.body":
-    "यह तरीका 100% गारंटीड नहीं है। TikTok अक्सर अपने सिस्टम अपडेट करता है और यह कभी भी काम करना बंद कर सकता है।",
+    "TikTok अपलोड के बाद हर वीडियो को कंप्रेस करता है। ToolTik उसे साफ़ और संगत फ़ाइल देता है, पर कोई भी टूल नतीजे का वादा नहीं कर सकता।",
 
   // hero
-  "hero.title.before": "TikTok पर अपलोड करें",
-  "hero.title.highlight": "बेहतर क्वालिटी में",
+  "hero.title.before": "अपना वीडियो बनाएँ",
+  "hero.title.highlight": "TikTok के लिए तैयार",
   "hero.title.after": "एक ही ड्रॉप से",
   "hero.subtitle":
-    "एक वीडियो ड्रॉप करें और बेहतर डिटेल व स्मूदनेस वाला अपलोड पाएँ। सब कुछ आपके ब्राउज़र के अंदर होता है, इसलिए आपकी फ़ुटेज कहीं नहीं जाती।",
+    "एक वीडियो ड्रॉप करें और साफ़ फ़ाइल पाएँ जो ठीक से अपलोड और प्ले होती है। सब कुछ आपके ब्राउज़र के अंदर होता है, इसलिए आपकी फ़ुटेज कहीं नहीं जाती।",
   "hero.badge.local": "100% प्राइवेट",
   "hero.badge.noUpload": "ज़ीरो अपलोड",
   "hero.badge.noAccount": "हमेशा के लिए मुफ़्त",
@@ -42,7 +42,7 @@ export const hi: Dictionary = {
   "drop.title": "अपना वीडियो यहाँ ड्रॉप करें",
   "drop.subtitle": "या",
   "drop.browse": "फ़ाइलें चुनें",
-  "drop.formats": "MP4 या MOV, H.264 (AVC), 4 GB तक",
+  "drop.formats": "MP4, MOV, WebM या MKV, 4 GB तक",
   "drop.selectAria": "तैयार करने के लिए एक वीडियो फ़ाइल चुनें",
   "drop.dragging": "अपना वीडियो लोड करने के लिए छोड़ें",
 
@@ -56,7 +56,7 @@ export const hi: Dictionary = {
   // errors
   "error.title": "यह फ़ाइल प्रोसेस नहीं हो सकती",
   "error.retry": "दूसरी फ़ाइल आज़माएँ",
-  "error.not-video": "इस तरह का वीडियो स्वीकार नहीं है। कृपया MP4 या MOV फ़ाइल चुनें।",
+  "error.not-video": "इस तरह का वीडियो स्वीकार नहीं है। कृपया MP4, MOV, WebM या MKV फ़ाइल चुनें।",
   "error.no-moov": "हम यह वीडियो नहीं पढ़ सके। फ़ाइल खराब हो सकती है या असमर्थित फॉर्मेट में है।",
   "error.no-mdat": "यह फ़ाइल अधूरी या दूषित लगती है।",
   "error.no-video": "इस फ़ाइल में कोई वीडियो ट्रैक नहीं मिला।",
@@ -100,6 +100,21 @@ export const hi: Dictionary = {
   "quality.duplicates": "डुप्लिकेट फ़्रेम",
   "quality.clipped": "पूरी तरह सफ़ेद फ़्रेम",
   "quality.sharpness": "औसत शार्पनेस",
+
+  // conversion + default method
+  "method.clean.name": "क्लीन कॉपी",
+  "method.clean.desc": "इंडेक्स को फ़ाइल की शुरुआत में लाता है और तारीख, लोकेशन व अतिरिक्त टैग हटाता है। तस्वीर और आवाज़ वैसी ही कॉपी होती है।",
+  "method.experimental": "प्रयोगात्मक तरीके टाइमिंग या फ़्रेम टेबल बदलते हैं। लोगों ने इनके बाद धुंधले, प्राइवेट या छिपे हुए वीडियो की शिकायत की है। क्लीन कॉपी सुरक्षित विकल्प है।",
+  "convert.title": "पहले इस वीडियो को बदलें",
+  "convert.body": "इसमें {found} है, जो अक्सर अपलोड या प्ले नहीं होता। ToolTik इसे इसी डिवाइस पर AAC आवाज़ के साथ H.264 में बदल सकता है।",
+  "convert.keepOpen": "लंबे वीडियो में कुछ मिनट लग सकते हैं। यह पेज खुला रखें।",
+  "convert.action": "मेरा वीडियो बदलें",
+  "convert.skip": "बिना बदले जारी रखें",
+  "convert.running": "बदला जा रहा है… {percent}%",
+  "convert.done": "इसी डिवाइस पर H.264 और AAC में बदला गया।",
+  "convert.shrink": "यह वीडियो 1080p से बड़ा या 60 FPS से तेज़ है। 1080p वर्शन जल्दी अपलोड होता है और आसानी से चलता है।",
+  "error.convert-failed": "बदलना सफल नहीं हुआ। आपकी मूल फ़ाइल नहीं बदली गई।",
+  "error.convert-unavailable": "यह ब्राउज़र इस वीडियो को नहीं बदल सकता। नया Chrome या Edge आज़माएँ, या इसे H.264 MP4 में एक्सपोर्ट करें।",
 
   // method chooser
   "method.title": "तरीका",
@@ -210,14 +225,14 @@ export const hi: Dictionary = {
 
   // results
   "result.title": "आपका वीडियो तैयार है",
-  "result.subtitle": "स्मूदनेस और स्पष्टता सुरक्षित, TikTok के लिए तैयार।",
+  "result.subtitle": "साफ़ कॉपी, जाँची हुई और अपलोड के लिए तैयार।",
   "result.stats": "सारांश",
   "result.stat.input": "मूल आकार",
   "result.stat.output": "प्रोसेस्ड आकार",
   "result.stat.delta": "अंतर",
   "result.stat.duration": "अवधि",
   "result.highlights": "आपको क्या मिलता है",
-  "result.highlight.ready": "स्मूद 60 FPS अपलोड के लिए तैयार",
+  "result.highlight.ready": "मूल फ़्रेम रेट बरकरार",
   "result.highlight.quality": "क्वालिटी सुरक्षित, कुछ भी री-एनकोड नहीं",
   "result.highlight.fast": "तेज़ अपलोड के लिए अनुकूलित",
   "result.highlight.private": "केवल आपके डिवाइस पर प्रोसेस",
@@ -251,7 +266,7 @@ export const hi: Dictionary = {
     "PC से Edge, Brave या Chrome का उपयोग करके अपलोड करें। डेस्कटॉप अपलोड फ़ोन अपलोड से कहीं बेहतर क्वालिटी रखते हैं।",
   "guide.step2.title": "TikTok Studio खोलें",
   "guide.step2.body":
-    "tiktok.com या TikTok Studio पर जाएँ और अपने कंप्यूटर से प्रोसेस्ड फ़ाइल अपलोड करें।",
+    "फ़ाइल को tiktok.com पर अपलोड करें और विकल्प दिखे तो हाई-क्वालिटी अपलोड चालू करें। वहाँ संगीत, टेक्स्ट, फ़िल्टर या ट्रिम न जोड़ें, क्योंकि इससे TikTok उसे दोबारा प्रोसेस करता है।",
   "guide.step3.title": "फ़ोन पर जाँचें",
   "guide.step3.body":
     "वीडियो डेस्कटॉप प्रीव्यू में अजीब लग सकता है पर मोबाइल ऐप में आमतौर पर सामान्य चलता है।",

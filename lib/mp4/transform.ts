@@ -12,7 +12,7 @@
  *     no pixels are re-encoded or modified
  *  4. Audio handler renamed to "SoundHandler", language set to `und`,
  *     timing realigned (payload bytes untouched)
- *  5. iTunes-style comment tag (reference signature)
+ *  5. no tags: extra metadata is dropped and no signature is added
  *  6. Bitrates recalculated for both tracks
  *
  * Every encoded media sample (video and audio) is copied byte-for-byte:
@@ -60,7 +60,7 @@ import {
   scrubTimestamps,
   u32,
 } from "./build";
-import { type MediaContext, PATCH_SIGNATURE, audioTrackOf } from "./inspect";
+import { type MediaContext, audioTrackOf } from "./inspect";
 
 /** 8-byte filler NAL: length=4, AVC NAL type 0 (unspecified), empty payload. */
 const PADDING_NAL = new Uint8Array([0, 0, 0, 4, 0, 0, 0, 0]);
@@ -121,7 +121,7 @@ export interface PatchOutcome {
 
 export interface PatchOptions {
   onProgress?: (progress: PatchProgress) => void;
-  /** Metadata comment/signature. Defaults to the reference signature. */
+  /** Optional metadata comment. Nothing is written by default. */
   comment?: string;
   /** Zero creation dates in the output headers (privacy). Default true. */
   scrubMetadata?: boolean;
@@ -455,7 +455,7 @@ export async function transformMedia(
 ): Promise<PatchOutcome> {
   const {
     onProgress,
-    comment = PATCH_SIGNATURE,
+    comment = "",
     scrubMetadata = true,
     flattenFrameTiming = false,
     frameMultiplier = FRAME_MULTIPLIER,
@@ -784,7 +784,7 @@ export async function transformMedia(
       );
   }
 
-  const udta = buildUdtaComment(comment);
+  const udta = comment ? buildUdtaComment(comment) : new Uint8Array(0);
 
   const assembleMoov = (videoStco: Uint8Array, audioStco: Uint8Array): Uint8Array =>
     buildBox(

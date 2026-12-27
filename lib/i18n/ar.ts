@@ -7,9 +7,9 @@ import type { Dictionary } from "./en";
 
 export const ar: Dictionary = {
   // header / chrome
-  "meta.title": "ToolTik | جودة أعلى لرفع مقاطع تيك توك، 100% داخل متصفحك",
+  "meta.title": "ToolTik | جهّز مقاطعك لتيك توك، 100% داخل متصفحك",
   "meta.description":
-    "جهّز فيديوك لتيك توك بجودة أفضل، بالكامل داخل متصفحك. لا رفع ولا خوادم ولا تتبّع.",
+    "حوّل الفيديو ونظّفه وافحصه لتيك توك، بالكامل داخل متصفحك. لا رفع ولا خوادم ولا تتبّع.",
   "brand.name": "ToolTik",
   "nav.theme": "المظهر",
   "nav.theme.light": "فاتح",
@@ -26,14 +26,14 @@ export const ar: Dictionary = {
   // honesty banner
   "honesty.title": "توقعات صادقة",
   "honesty.body":
-    "هذه الطريقة ليست مضمونة بنسبة 100%. يغيّر تيك توك أنظمه باستمرار وقد تتوقف عن العمل في أي وقت.",
+    "يضغط تيك توك كل فيديو بعد رفعه. يمنحه ToolTik ملفًا نظيفًا ومتوافقًا، لكن لا توجد أداة تضمن شكل النتيجة.",
 
   // hero
-  "hero.title.before": "ارفع على تيك توك بجودة",
-  "hero.title.highlight": "أعلى",
+  "hero.title.before": "اجعل الفيديو",
+  "hero.title.highlight": "جاهزًا لتيك توك",
   "hero.title.after": "بسحبة واحدة",
   "hero.subtitle":
-    "أفلت الفيديو واحصل على رفع يحتفاظ بتفاصيله ونعومته. كل شيء يحدث داخل متصفحك، فلا يسافر ملفك إلى أي مكان.",
+    "أفلت الفيديو واحصل على ملف نظيف يُرفع ويعمل كما يجب. كل شيء يحدث داخل متصفحك، فلا يغادر ملفك جهازك.",
   "hero.badge.local": "خصوصية 100%",
   "hero.badge.noUpload": "لا يوجد رفع",
   "hero.badge.noAccount": "مجاني للأبد",
@@ -42,7 +42,7 @@ export const ar: Dictionary = {
   "drop.title": "أسقط الفيديو هنا",
   "drop.subtitle": "أو",
   "drop.browse": "اختر ملفًا",
-  "drop.formats": "MP4 أو MOV، ‏H.264 (AVC)، حتى 4 غيغابايت",
+  "drop.formats": "MP4 أو MOV أو WebM أو MKV، حتى 4 غيغابايت",
   "drop.selectAria": "اختر ملف فيديو للتحضير",
   "drop.dragging": "أفلت لإفلات الفيديو",
 
@@ -56,7 +56,7 @@ export const ar: Dictionary = {
   // errors
   "error.title": "لا يمكن معالجة هذا الملف",
   "error.retry": "جرّب ملفًا آخر",
-  "error.not-video": "نوع الفيديو هذا غير مقبول. اختر ملف MP4 أو MOV.",
+  "error.not-video": "نوع الفيديو هذا غير مقبول. اختر ملف MP4 أو MOV أو WebM أو MKV.",
   "error.no-moov": "تعذّرت قراءة هذا الفيديو. قد يكون الملف تالفًا أو بصيغة غير مدعومة.",
   "error.no-mdat": "يبدو هذا الملف غير مكتمل أو تالفًا.",
   "error.no-video": "لم يتم العثور على مسار فيديو داخل هذا الملف.",
@@ -100,6 +100,21 @@ export const ar: Dictionary = {
   "quality.duplicates": "إطارات مكررة",
   "quality.clipped": "إطارات بيضاء بالكامل",
   "quality.sharpness": "متوسط الحدة",
+
+  // conversion + default method
+  "method.clean.name": "نسخة نظيفة",
+  "method.clean.desc": "تنقل الفهرس إلى بداية الملف وتزيل التاريخ والموقع والوسوم الزائدة. تُنسخ الصورة والصوت كما هما.",
+  "method.experimental": "الطرق التجريبية تعيد كتابة التوقيت أو جداول الإطارات. أبلغ مستخدمون عن مقاطع ضبابية أو خاصة أو مخفية بعد استخدامها. النسخة النظيفة هي الخيار الآمن.",
+  "convert.title": "حوّل هذا الفيديو أولًا",
+  "convert.body": "يستخدم {found}، وغالبًا ما يفشل رفعه أو تشغيله. يستطيع ToolTik تحويله إلى H.264 مع صوت AAC على جهازك مباشرة.",
+  "convert.keepOpen": "قد يستغرق ذلك بضع دقائق للمقاطع الطويلة. أبقِ هذه الصفحة مفتوحة.",
+  "convert.action": "حوّل الفيديو",
+  "convert.skip": "المتابعة دون تحويل",
+  "convert.running": "جارٍ التحويل… {percent}%",
+  "convert.done": "تم التحويل إلى H.264 وAAC على هذا الجهاز.",
+  "convert.shrink": "هذا الفيديو أكبر من 1080p أو أسرع من 60 إطارًا. نسخة 1080p تُرفع أسرع وتعمل بسهولة أكبر.",
+  "error.convert-failed": "لم ينجح التحويل. ملفك الأصلي لم يتغير.",
+  "error.convert-unavailable": "لا يستطيع هذا المتصفح تحويل هذا الفيديو. جرّب أحدث إصدار من Chrome أو Edge، أو صدّره بصيغة H.264 MP4.",
 
   // method chooser
   "method.title": "الطريقة",
@@ -209,14 +224,14 @@ export const ar: Dictionary = {
 
   // results
   "result.title": "فيديوك جاهز",
-  "result.subtitle": "النعومة والوضوح محفوظان وجاهزان لتيك توك.",
+  "result.subtitle": "نسخة نظيفة تم فحصها وجاهزة للرفع.",
   "result.stats": "الملخص",
   "result.stat.input": "الحجم الأصلي",
   "result.stat.output": "الحجم بعد المعالجة",
   "result.stat.delta": "الفرق",
   "result.stat.duration": "المدة",
   "result.highlights": "ما الذي تحصل عليه",
-  "result.highlight.ready": "جاهز لرفع سلس بـ60 إطارًا",
+  "result.highlight.ready": "معدل الإطارات الأصلي محفوظ",
   "result.highlight.quality": "الجودة محفوظة دون أي إعادة ترميز",
   "result.highlight.fast": "مُحسّن لرفع أسرع",
   "result.highlight.private": "تُعالج على جهازك فقط",
@@ -250,7 +265,7 @@ export const ar: Dictionary = {
     "ارفع من الحاسوب عبر Edge أو Brave أو Chrome. الرفع من الحاسوب يحافظ على الجودة بكثير أفضل من الرفع بالهاتف.",
   "guide.step2.title": "افتح TikTok Studio",
   "guide.step2.body":
-    "انتقل إلى tiktok.com أو TikTok Studio وارفع الملف المعالج من حاسوبك.",
+    "ارفع الملف عبر tiktok.com وفعّل الرفع بجودة عالية إن ظهر الخيار. لا تضف هناك موسيقى أو نصًا أو فلاتر أو قصًا، لأن ذلك يجعل تيك توك يعالجه من جديد.",
   "guide.step3.title": "تحقّق من هاتفك",
   "guide.step3.body":
     "قد يبدو المقطع مشوشًا في معاينة الحاسوب لكنه غالبًا يعمل بشكل طبيعي في تطبيق الهاتف.",
