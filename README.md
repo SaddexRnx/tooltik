@@ -1,10 +1,20 @@
+<p align="center"><b>English</b> · <a href="README.ar.md">العربية</a> · <a href="README.fr.md">Français</a></p>
+
+<div align="center">
+
+<img src="docs/logo.svg" width="112" height="112" alt="ToolTik logo">
+
 # ToolTik
 
-[![CI](https://github.com/SaddexRnx/tooltik/actions/workflows/ci.yml/badge.svg)](https://github.com/SaddexRnx/tooltik/actions/workflows/ci.yml)
+<p><b>Get a video ready for TikTok, in your browser. Nothing is uploaded.</b></p>
 
-**[Use it at tooltik.sdxrnx.xyz](https://tooltik.sdxrnx.xyz)**
+<p><a href="https://tooltik.sdxrnx.xyz"><b>Open ToolTik</b></a> &nbsp;|&nbsp; <a href="https://t.me/Saddex_x">Telegram</a> &nbsp;|&nbsp; <a href="https://sdxrnx.xyz">My other projects</a></p>
 
-Get a video ready for TikTok, entirely in your browser. Drop a file, get back a clean, compatible one that uploads and plays properly. Nothing is uploaded, there is no server, no account, and no analytics.
+</div>
+
+<p align="center">
+  <img src="docs/home.webp" width="100%" alt="The ToolTik home page">
+</p>
 
 One thing to be upfront about: this is not guaranteed. TikTok changes its systems often and always applies its own compression on top. ToolTik fixes the file you give it, it does not turn off TikTok's compression. Results vary from video to video.
 
@@ -136,4 +146,10 @@ No video leaves the device. The e2e suite instruments the page and sees zero out
 
 ## License
 
-MIT. Built by [Saddek Renane](https://github.com/SaddexRnx), a developer in Algeria. Questions: [Telegram](https://t.me/Saddex_x).
+MIT.
+
+## Contact
+
+Found a bug, or want to talk about it? Write to me on **[Telegram: @Saddex_x](https://t.me/Saddex_x)**.
+
+Built by [Saddek Renane](https://github.com/SaddexRnx), a developer from Algeria living in Doha.
